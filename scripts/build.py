@@ -2,9 +2,11 @@
 import base64
 import datetime
 import json
+import os
 import re
 from html import escape
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
@@ -124,7 +126,18 @@ def build():
     get_block = (SRC / "get.html").read_text().rstrip("\n")
     badge = (SRC / "badge.html").read_text().strip()
     releases = json.loads((SRC / "releases.json").read_text())
+    feedback_action = os.environ.get("PORTAGE_FEEDBACK_ENDPOINT", "").strip()
+    if feedback_action:
+        target = urlsplit(feedback_action)
+        local = target.scheme == "http" and target.hostname in {"localhost", "127.0.0.1"}
+        if not (local or target.scheme == "https") or not target.netloc or target.path != "/submit" or target.query or target.fragment or target.username:
+            raise ValueError("PORTAGE_FEEDBACK_ENDPOINT must point to the feedback worker's /submit URL")
+        feedback_form = fill((SRC / "feedback-form.html").read_text(), {"feedback_action": escape(feedback_action, quote=True)})
+    else:
+        feedback_form = '<p>Report a problem or suggest a feature on the issue board. For a private message, email <a href="mailto:hi@rikard.dev">hi@rikard.dev</a>.</p>'
     components = {
+        "feedback_form": feedback_form,
+        "support_feedback": '<a href="/feedback/">Post feedback <span aria-hidden="true">→</span></a>' if feedback_action else "",
         **illustrations,
         "strand": strand,
         "macos": MACOS,
@@ -145,6 +158,8 @@ def build():
             "brand_href": "#welcome" if name == "index" else root + "index.html",
             "root": root, "app_link": store,
             "issue_board": ISSUE_BOARD,
+            "feedback_href": root + "feedback/index.html" if feedback_action else ISSUE_BOARD,
+            "feedback_current": ' aria-current="page"' if feedback_action and name == "feedback" else "",
             "specs_current": ' aria-current="page"' if name == "specifications" else "",
             "news_current": ' aria-current="page"' if name == "whats-new" else "",
             "support_current": ' aria-current="page"' if name == "support" else "",

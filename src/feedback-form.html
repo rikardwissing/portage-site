@@ -1,0 +1,13 @@
+<form id="feedback-form" action="{{feedback_action}}" method="post">
+  <p class="feedback-note">Your submission becomes a public GitHub issue. You can post without a GitHub account. Leave out server addresses, tokens and personal details.</p>
+  <label for="feedback-kind">What would you like to share?</label>
+  <select id="feedback-kind" name="kind"><option value="request">A feature suggestion</option><option value="bug">A problem</option></select>
+  <label for="feedback-title">Title</label>
+  <input id="feedback-title" name="title" minlength="3" maxlength="100" required>
+  <label for="feedback-detail">Details</label>
+  <textarea id="feedback-detail" name="detail" rows="5" minlength="10" maxlength="3000" required></textarea>
+  <button type="submit" disabled>Post feedback</button>
+  <noscript><p>Use the issue board below to post feedback.</p></noscript>
+  <p id="feedback-status" role="status" aria-live="polite"></p>
+</form>
+<script defer src="/feedback/form.js"></script>
