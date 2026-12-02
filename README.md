@@ -10,6 +10,9 @@ iPhone, iPad and Mac. Plain HTML and CSS, served by GitHub Pages from `main`.
   (title, description, og_title, og_description, body, lastmod), a blank line,
   then the page's HTML. `{{badge}}` and `{{get}}` in a page pull in the shared
   pieces, and JSON-LD blocks in a page go into its head
+- The scrollytelling homepage uses `src/pages/index.html` with its own
+  `src/home-layout.html`. The build inlines `src/home.css` and
+  `src/home.js` into the generated homepage.
 - `src/releases.json` — each live App Store version's notes, newest first,
   copied from the App Store. It builds What's new (`{{releases}}`) and the
   homepage's latest-release line (`{{latest_release}}`); add a version at the

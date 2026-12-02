@@ -1,0 +1,65 @@
+title: Portage specifications | Formats, servers and devices
+description: Check Portage’s video, HDR, audio and subtitle formats, server connections, casting options and system requirements.
+og_title: Portage specifications
+og_description: Playback formats, library sources and device requirements for Portage.
+lastmod: 2026-12-01
+
+<main class="reading spec-page" id="main-content">
+  <header class="folio-cover tone-ice">
+    {{strand}}
+    <div class="wrap folio-grid">
+      <h1>Technical <em>specifications.</em></h1>
+    </div>
+  </header>
+
+  <div class="wrap reading-grid">
+    <nav class="contents" aria-label="On this page">
+      <p>On this page</p>
+      <a href="#picture">Picture</a>
+      <a href="#sound">Sound and subtitles</a>
+      <a href="#connections">Servers and casting</a>
+      <a href="#requirements">Requirements</a>
+    </nav>
+
+    <div class="prose spec-groups">
+      <section id="picture" aria-labelledby="picture-heading">
+        <h2 id="picture-heading">Picture</h2>
+        <dl>
+          <dt>Files</dt><dd>MP4, MOV, M4V and MKV.</dd>
+          <dt>Video</dt><dd>H.264 (AVC), H.265 (HEVC), AV1, VP9 and VC-1.</dd>
+          <dt>HDR</dt><dd>HDR10 and HLG on compatible devices.</dd>
+          <dt>Local transcoding</dt><dd>Your iPhone, iPad or Mac can transcode for a TV that needs another format. Your NAS serves the original file.</dd>
+        </dl>
+      </section>
+
+      <section id="sound" aria-labelledby="sound-heading">
+        <h2 id="sound-heading">Sound and subtitles</h2>
+        <dl>
+          <dt>Audio</dt><dd>AAC, FLAC, ALAC and MP3.</dd>
+          <dt>Surround</dt><dd>Dolby Digital and Dolby Digital Plus, including Atmos on compatible receivers. Portage can adapt DTS and Dolby TrueHD tracks for 5.1 playback.</dd>
+          <dt>Text subtitles</dt><dd>SRT, ASS, SSA and WebVTT, including tracks embedded in the video.</dd>
+          <dt>Picture subtitles</dt><dd>Blu-ray PGS, DVD and DVB.</dd>
+        </dl>
+      </section>
+
+      <section id="connections" aria-labelledby="connections-heading">
+        <h2 id="connections-heading">Servers and casting</h2>
+        <dl>
+          <dt>Media servers</dt><dd>Plex, Jellyfin, Emby and DLNA.</dd>
+          <dt>Files and shares</dt><dd>SMB, WebDAV and local folders.</dd>
+          <dt>Remote access</dt><dd>Tailscale and WireGuard are built into Portage for Jellyfin, Emby and NAS shares. Plex uses its own remote connection.</dd>
+          <dt>Cast to</dt><dd>AirPlay, Chromecast, Google TV and DLNA TVs. Pair a web browser with the code at <a href="https://tv.rikard.dev">tv.rikard.dev</a>.</dd>
+        </dl>
+      </section>
+
+      <section id="requirements" aria-labelledby="requirements-heading">
+        <h2 id="requirements-heading">Requirements</h2>
+        <dl>
+          <dt>iPhone and iPad</dt><dd>iOS 26 or later, or iPadOS 26 or later.</dd>
+          <dt>Mac</dt><dd>{{macos}} or later.</dd>
+          <dt>Ask your library</dt><dd>Requires Apple Intelligence on your device.</dd>
+        </dl>
+      </section>
+    </div>
+  </div>
+</main>

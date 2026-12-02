@@ -1,9 +1,9 @@
-title: Cast Plex, Emby or Jellyfin from iPhone to Xbox — Portage
+title: Cast Plex, Emby or Jellyfin from iPhone to Xbox | Portage
 description: Xbox has no AirPlay or Chromecast, but it has Edge. Open tv.rikard.dev on the Xbox, scan the code with Portage, and cast Plex, Emby or Jellyfin from your iPhone.
 og_title: Cast Plex, Emby or Jellyfin from iPhone to Xbox
 og_description: Open tv.rikard.dev in Edge on the Xbox, scan the code with Portage, and your phone is the remote.
 body: landing-page
-lastmod: 2026-10-18
+lastmod: 2026-12-01
 
 <script type="application/ld+json">
 {
@@ -11,7 +11,7 @@ lastmod: 2026-10-18
  "@type": "HowTo",
  "name": "How to cast Plex, Emby or Jellyfin from an iPhone to an Xbox",
  "description": "Play your Plex, Emby or Jellyfin library on an Xbox through its Edge browser, with Portage and tv.rikard.dev, using your phone as the remote.",
- "image": "https://portage.rikard.dev/img/tos-iphone.webp",
+ "image": "https://portage.rikard.dev/img/home-share.jpg",
  "totalTime": "PT2M",
  "tool": [
   {
@@ -55,31 +55,23 @@ lastmod: 2026-10-18
  ]
 }
 </script>
-<header class="hero landing">
-  <div class="ribbon" data-ribbon></div>
-  <div class="wrap">
-    <div class="chips"><span class="chip plex">Plex</span><span class="chip emby">Emby</span><span class="chip jellyfin">Jellyfin</span></div>
-    <h1>Cast Plex, Emby or Jellyfin <span class="glow">to your Xbox.</span></h1>
-    <p class="lede">An Xbox has no AirPlay or Chromecast built in, but it has Microsoft Edge. Open tv.rikard.dev on the Xbox, scan the code with Portage on your iPhone, and your phone is the remote.</p>
-    {{badge}}
-    <p class="facts">iOS 26 or {{macos}} and later · Not affiliated with Microsoft, Plex, Emby or Jellyfin</p>
-  </div>
-  <div class="car-stage">
-    <div class="carscreen" role="img" aria-label="tv.rikard.dev open in a browser on the TV: Ready to cast, with the code K7M2QX and Enter this code in Portage">
-      <div class="glass">
-        <span class="url">tv.rikard.dev</span>
-        <div class="ready">
-          <img src="/img/icon-180.png" alt="" width="180" height="180">
-          <span class="word">Portage</span>
-          <span class="title">Ready to cast</span>
-          <span class="screencode">K7M2QX</span>
-          <span class="hint">Enter this code in Portage</span>
-        </div>
-      </div>
+<header class="cover tone-rose" id="main-content">
+  {{strand}}
+  <div class="wrap cover-grid">
+    <div class="cover-copy">
+      <p class="eyebrow">Browser casting</p>
+      <h1>Your library, <em>on your Xbox.</em></h1>
+      <p class="lede">Open Edge on the console. One code connects it to Portage on your iPhone, iPad or Mac.</p>
+      <a class="jump" href="#how">Pair your Xbox<span aria-hidden="true">↓</span></a>
     </div>
-    <div class="device iphone-landscape">
-          <img src="/img/tos-iphone.webp" alt="Portage on an iPhone held sideways, playing Tears of Steel, with the cast menu listing two TVs, a web browser and AirPlay" width="1800" height="882">
-        </div>
+    <figure class="cover-figure cover-browser">
+      <div class="film-frame">
+        <div class="browser-bar"><i aria-hidden="true"></i><span>tv.rikard.dev</span></div>
+        <img class="film-still frame-top" src="/img/film/the-grand-budapest-hotel-still.webp" alt="A still from The Grand Budapest Hotel" width="1000" height="580" fetchpriority="high">
+        <span class="film-name">The Grand Budapest Hotel</span>
+      </div>
+      <figcaption><span>Edge on Xbox</span><span>Paired with Portage</span></figcaption>
+    </figure>
   </div>
 </header>
 
@@ -94,7 +86,7 @@ lastmod: 2026-10-18
       <ol class="steps">
         <li id="step-1"><h3>Open tv.rikard.dev in Edge</h3><p>On the Xbox, open <b>Microsoft Edge</b> and go to tv.rikard.dev. It shows <b>Ready to cast</b>, a six-character code and a QR code. Add it to your favourites for next time.</p></li>
         <li id="step-2"><h3>Play something in Portage</h3><p>On your iPhone, iPad or Mac, start a film or an episode from your server or your downloads. Open the cast menu and pick <b>Web browser…</b></p></li>
-        <li id="step-3"><h3>Scan the code with your phone</h3><p>On iPhone, tap <b>Scan the browser's code</b> and point the camera at the TV. Or type the code. Nothing gets typed with the controller.</p></li>
+        <li id="step-3"><h3>Scan the code with your phone</h3><p>On iPhone, tap <b>Scan the browser's code</b> and point the camera at the TV. Or type the code. Nothing gets typed with the controller.</p><div class="sample-code"><small>Example code</small><samp>K7M2QX</samp></div></li>
         <li id="step-4"><h3>Watch on the TV</h3><p>It plays through the Xbox. Pause, seek and switch audio or subtitles from your phone.</p></li>
       </ol>
     </div>
@@ -104,7 +96,7 @@ lastmod: 2026-10-18
     <div class="wrap">
       <div class="head center">
         <p class="eyebrow">Why the browser</p>
-        <h2>No app on <span class="glow">the console.</span></h2>
+        <h2>Open <span class="glow">Edge.</span></h2>
         <p class="lede">Plex, Emby and Jellyfin have Xbox apps. Casting from Portage is for the times an app is the wrong tool.</p>
       </div>
       <div class="cards">
@@ -125,7 +117,7 @@ lastmod: 2026-10-18
       <div class="cards">
         <div class="card "><h3>From your server</h3><p>A film on your Plex, Emby or Jellyfin server goes from the server to the Xbox. Away from home, the server has to be reachable from outside your network.</p></div>
         <div class="card blue"><h3>From your downloads</h3><p>A film you've downloaded goes from your phone to the Xbox directly, so the server doesn't need to be reachable at all.</p></div>
-        <div class="card violet"><h3>Not through us</h3><p>tv.rikard.dev only introduces your phone to the Xbox's browser. After that they talk directly, and no video passes through it.</p></div>
+        <div class="card violet"><h3>Browser pairing</h3><p>tv.rikard.dev only introduces your phone to the Xbox's browser. After that they talk directly, and no video passes through it.</p></div>
       </div>
     </div>
   </section>

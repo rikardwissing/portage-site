@@ -1,9 +1,9 @@
-title: Portage — a player and downloader that works with Plex
+title: Portage, a player and downloader that works with Plex
 description: Portage works with Plex: stream and download from your Plex server on iPhone, iPad and Mac. Save the original file to the Files app, then cast or convert it.
 og_title: Portage — works with Plex
 og_description: Stream and download from your Plex server on iPhone, iPad and Mac.
 body: landing-page
-lastmod: 2026-10-18
+lastmod: 2026-12-01
 
 <script type="application/ld+json">
 {
@@ -31,26 +31,23 @@ lastmod: 2026-10-18
  }
 }
 </script>
-<header class="hero landing">
-  <div class="ribbon" data-ribbon></div>
-  <div class="wrap">
-    <div class="chips"><span class="chip plex">Plex</span></div>
-    <h1>Portage <span class="glow">works with Plex.</span></h1>
-    <p class="lede">A player and downloader for iPhone, iPad and Mac. Stream from your Plex server and save films and shows to your device.</p>
-    {{badge}}
-    <p class="facts">iOS 26 or {{macos}} and later · Not made by or affiliated with Plex</p>
-  </div>
-  <div class="shot">
-    <div class="two-phones">
-        <div class="device iphone">
-          <img src="/img/download-menu.webp" alt="A film page on iPhone with the download menu open: Download Original, Download Transcoded, Download and Transcode" width="760" height="1551">
-          <p class="label">The untouched original</p>
-        </div>
-        <div class="device iphone">
-          <img src="/img/download-versions.webp" alt="A film page on iPhone listing the original file and a copy made for Chromecast with Google TV" width="760" height="1551">
-          <p class="label">A copy made for your TV</p>
-        </div>
+<header class="cover tone-gold" id="main-content">
+  {{strand}}
+  <div class="wrap cover-grid">
+    <div class="cover-copy">
+      <p class="eyebrow">Plex player</p>
+      <h1>Your Plex library, <em>to go.</em></h1>
+      <p class="lede">Save a film or a season on iPhone, iPad or Mac. Your downloads are ready when the connection drops.</p>
+      <a class="jump" href="#download">See download options<span aria-hidden="true">↓</span></a>
     </div>
+    <figure class="cover-figure cover-saved">
+      <div class="film-frame">
+
+        <img class="film-still" src="/img/film/interstellar-still.webp" alt="A still from Interstellar" width="1000" height="580" fetchpriority="high">
+        <span class="film-name">Interstellar</span><span class="cover-corner"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m6.6 10 2.2 2.3 4.6-5"/></svg>Downloaded</span>
+      </div>
+      <figcaption><span>Plex library</span><span>Downloaded on iPhone</span></figcaption>
+    </figure>
   </div>
 </header>
 
@@ -88,7 +85,7 @@ lastmod: 2026-10-18
       </div>
       <div class="backlit one-phone">
         <div class="device iphone">
-          <img src="/img/hero-iphone.webp" alt="Portage on iPhone: Continue Watching and a server's library" width="760" height="1551" loading="lazy">
+          {{home_shelf}}
         </div>
       </div>
     </div>
@@ -108,8 +105,8 @@ lastmod: 2026-10-18
       </div>
       <div class="backlit one-phone">
         <div class="device iphone">
-          <img src="/img/stream-sheet.webp" alt="The Stream sheet on iPhone over Sprite Fright: Play the original file is on, with Video format, Resolution and Audio format below" width="760" height="1551" loading="lazy">
-          <p class="label">The original file,<br>or a size you pick</p>
+          {{stream_sheet}}
+          <p class="label">The original file, or a size you pick</p>
         </div>
       </div>
     </div>
@@ -122,14 +119,14 @@ lastmod: 2026-10-18
         <h2>Cast Plex to <span class="glow">any screen.</span></h2>
         <p class="lede">Chromecast and Google TV, DLNA TVs, AirPlay, and any web browser. Your phone stays the remote.</p>
         <ul class="points">
-          <li>Casts the original file when the TV can play it, even an MKV</li>
+          <li>Casts the original file when the TV can play it</li>
           <li>Pause, seek and switch audio or subtitles from your phone</li>
           <li><a href="/cast-to-car/">Any browser works, even your car's</a>: open tv.rikard.dev and type the code it shows</li>
         </ul>
       </div>
       <div class="backlit">
         <div class="device iphone-landscape">
-          <img src="/img/tos-iphone.webp" alt="Portage on an iPhone held sideways, playing Tears of Steel, with the cast menu listing two TVs, a web browser and AirPlay" width="1800" height="882" loading="lazy">
+          {{cast_sheet}}
         </div>
       </div>
     </div>

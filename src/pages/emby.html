@@ -1,9 +1,9 @@
-title: Portage — a player that works with Emby, for iPhone, iPad and Mac
+title: Portage, a player that works with Emby, for iPhone, iPad and Mac
 description: Portage works with Emby on iPhone, iPad and Mac. Sign in with Emby Connect or a server address, stream the original file, download for offline and cast.
 og_title: Portage — works with Emby
 og_description: Stream, download for offline and cast from your Emby server.
 body: landing-page
-lastmod: 2026-10-18
+lastmod: 2026-12-01
 
 <script type="application/ld+json">
 {
@@ -32,25 +32,23 @@ lastmod: 2026-10-18
  }
 }
 </script>
-<header class="hero landing">
-  <div class="ribbon" data-ribbon></div>
-  <div class="wrap">
-    <div class="chips"><span class="chip emby">Emby</span></div>
-    <h1>Portage <span class="glow">works with Emby.</span></h1>
-    <p class="lede">A player for iPhone, iPad and Mac. Play your Emby server's films and shows at full quality, download them for offline, and cast them to the TV or any browser.</p>
-    {{badge}}
-    <p class="facts">iOS 26 or {{macos}} and later · Not made by or affiliated with Emby</p>
-  </div>
-  <div class="shot">
-    <div class="two-phones">
-        <div class="device iphone">
-          <img src="/img/hero-iphone.webp" alt="Portage on iPhone: Continue Watching and a server's library" width="760" height="1551">
-        </div>
-        <div class="device iphone">
-          <img src="/img/download-versions.webp" alt="A film page on iPhone listing the original file and a copy made for Chromecast with Google TV" width="760" height="1551">
-          <p class="label">A copy made for your TV</p>
-        </div>
+<header class="cover tone-jade" id="main-content">
+  {{strand}}
+  <div class="wrap cover-grid">
+    <div class="cover-copy">
+      <p class="eyebrow">Emby player</p>
+      <h1>Your Emby library, <em>in Portage.</em></h1>
+      <p class="lede">Pick up where you left off on iPhone, iPad or Mac. Away from home, reach your server with built-in Tailscale or WireGuard.</p>
+      <a class="jump" href="#sign-in">Connect Emby<span aria-hidden="true">↓</span></a>
     </div>
+    <figure class="cover-figure cover-resume">
+      <div class="film-frame">
+
+        <img class="film-still" src="/img/film/past-lives-still.webp" alt="A still from Past Lives" width="1000" height="580" fetchpriority="high">
+        <span class="film-name">Past Lives</span><div class="playback-rule" aria-hidden="true"><i></i></div>
+      </div>
+      <figcaption><span>Emby library</span><span>Continue Watching</span></figcaption>
+    </figure>
   </div>
 </header>
 
@@ -83,8 +81,8 @@ lastmod: 2026-10-18
       </div>
       <div class="backlit one-phone">
         <div class="device iphone">
-          <img src="/img/stream-sheet.webp" alt="The Stream sheet on iPhone over Sprite Fright: Play the original file is on, with Video format, Resolution and Audio format below" width="760" height="1551" loading="lazy">
-          <p class="label">The original file,<br>or a size you pick</p>
+          {{stream_sheet}}
+          <p class="label">The original file, or a size you pick</p>
         </div>
       </div>
     </div>
@@ -105,7 +103,7 @@ lastmod: 2026-10-18
       </div>
       <div class="backlit one-phone">
         <div class="device iphone">
-          <img src="/img/download-menu.webp" alt="A film page on iPhone with the download menu open: Download Original, Download Transcoded, Download and Transcode" width="760" height="1551" loading="lazy">
+          {{download_sheet}}
           <p class="label">The untouched original</p>
         </div>
       </div>
@@ -119,13 +117,13 @@ lastmod: 2026-10-18
         <h2>Emby on <span class="glow">the TV.</span></h2>
         <p class="lede">Chromecast, Google TV and DLNA TVs show up on their own, with AirPlay in the same menu. Pause, seek and switch tracks from your phone.</p>
         <ul class="points">
-          <li>Casts the original file when the TV can play it, even an MKV</li>
+          <li>Casts the original file when the TV can play it</li>
           <li><a href="/cast-to-car/">Any browser works, even your car's</a>: open tv.rikard.dev and type the code it shows</li>
         </ul>
       </div>
       <div class="backlit">
         <div class="device iphone-landscape">
-          <img src="/img/tos-iphone.webp" alt="Portage on an iPhone held sideways, playing Tears of Steel, with the cast menu listing two TVs, a web browser and AirPlay" width="1800" height="882" loading="lazy">
+          {{cast_sheet}}
         </div>
       </div>
     </div>
@@ -135,13 +133,13 @@ lastmod: 2026-10-18
     <div class="wrap split">
       <div class="head">
         <p class="eyebrow">Convert</p>
-        <h2>When the TV <span class="glow">says no.</span></h2>
+        <h2>Convert a copy <span class="glow">on your device.</span></h2>
         <p class="lede">Some TVs can't play some files. Portage converts them on your iPhone, iPad or Mac, with presets for Apple TV, Chromecast and iPhone. Pause a conversion or quit the app, and it carries on later where it stopped.</p>
-        
+
       </div>
       <div class="backlit one-phone">
         <div class="device iphone">
-          <img src="/img/convert-queue.webp" alt="The Conversions tab on iPhone with one conversion paused partway and two finished" width="760" height="1551" loading="lazy">
+          {{convert_queue}}
           <p class="label">Resumable</p>
         </div>
       </div>

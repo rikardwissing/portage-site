@@ -1,18 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://portage.rikard.dev/</loc><lastmod>2026-10-18</lastmod></url>
-  <url><loc>https://portage.rikard.dev/cast-to-car/</loc><lastmod>2026-10-18</lastmod></url>
-  <url><loc>https://portage.rikard.dev/emby/</loc><lastmod>2026-10-18</lastmod></url>
-  <url><loc>https://portage.rikard.dev/guides/hotel-tv/</loc><lastmod>2026-10-18</lastmod></url>
-  <url><loc>https://portage.rikard.dev/guides/jellyfin-chromecast-iphone/</loc><lastmod>2026-10-18</lastmod></url>
-  <url><loc>https://portage.rikard.dev/guides/mkv-iphone-mac/</loc><lastmod>2026-10-18</lastmod></url>
-  <url><loc>https://portage.rikard.dev/guides/offline-flight/</loc><lastmod>2026-10-18</lastmod></url>
-  <url><loc>https://portage.rikard.dev/guides/plex-chromecast-iphone/</loc><lastmod>2026-10-18</lastmod></url>
-  <url><loc>https://portage.rikard.dev/jellyfin/</loc><lastmod>2026-10-18</lastmod></url>
-  <url><loc>https://portage.rikard.dev/plex/</loc><lastmod>2026-10-18</lastmod></url>
-  <url><loc>https://portage.rikard.dev/press/</loc><lastmod>2026-10-18</lastmod></url>
-  <url><loc>https://portage.rikard.dev/privacy/</loc><lastmod>2026-10-18</lastmod></url>
-  <url><loc>https://portage.rikard.dev/support/</loc><lastmod>2026-10-18</lastmod></url>
-  <url><loc>https://portage.rikard.dev/whats-new/</loc><lastmod>2026-10-18</lastmod></url>
-  <url><loc>https://portage.rikard.dev/xbox/</loc><lastmod>2026-10-18</lastmod></url>
+  <url><loc>https://portage.rikard.dev/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://portage.rikard.dev/cast-to-car/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://portage.rikard.dev/emby/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://portage.rikard.dev/guides/hotel-tv/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://portage.rikard.dev/guides/jellyfin-chromecast-iphone/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://portage.rikard.dev/guides/mkv-iphone-mac/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://portage.rikard.dev/guides/offline-flight/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://portage.rikard.dev/guides/plex-chromecast-iphone/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://portage.rikard.dev/jellyfin/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://portage.rikard.dev/plex/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://portage.rikard.dev/press/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://portage.rikard.dev/privacy/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://portage.rikard.dev/specifications/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://portage.rikard.dev/support/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://portage.rikard.dev/whats-new/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://portage.rikard.dev/xbox/</loc><lastmod>2026-12-01</lastmod></url>
 </urlset>

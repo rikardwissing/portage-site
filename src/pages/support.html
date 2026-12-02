@@ -1,28 +1,37 @@
 title: Portage Support
 description: Help for Portage, the media-server player and downloader for iPhone, iPad and Mac: servers, downloads, casting and conversions.
-lastmod: 2026-10-18
+lastmod: 2026-12-01
 
-<main class="article">
-  <div class="wrap">
-    <h1>Portage Support</h1>
-    <p class="lede">Portage is a player and downloader for your own media server — Plex, Emby or Jellyfin — and for video files in any folder, on iPhone, iPad and Mac.</p>
-
-    <div class="contact">
-      <strong>Need help or found a bug?</strong>
-      Email <a href="mailto:hi@rikard.dev">hi@rikard.dev</a>. Include what you were doing, the device, and the server type if it matters. Replies usually come within a few days.
+<main class="reading" id="main-content">
+  <header class="folio-cover tone-cyan">
+    {{strand}}
+    <div class="wrap folio-grid">
+      <div><h1>Portage <em>support.</em></h1><p class="lede">Help with your server, downloads and playback.</p></div>
+      <section class="help-contact" id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Need help?</h2>
+        <p>Report a problem or suggest a feature on the GitHub issue board. You can also email Rikard.</p>
+        <div class="contact-links"><a href="{{issue_board}}">Open the issue board <span aria-hidden="true">↗</span></a><a href="mailto:hi@rikard.dev">hi@rikard.dev <span aria-hidden="true">↗</span></a></div>
+      </section>
     </div>
-
+  </header>
+  <div class="wrap reading-grid">
+    <nav class="contents" aria-label="On this page"><p>On this page</p><a href="#servers">Servers and folders</a><a href="#remote-access">Remote access</a><a href="#ask">Ask</a><a href="#downloads">Downloads</a><a href="#casting">Casting</a><a href="#playback">Playback</a><a href="#tracks">Audio and subtitles</a></nav>
+    <div class="prose">
     <h2 id="servers">Which servers work?</h2>
     <p>Any Plex, Emby or Jellyfin server you already have access to. Add a Plex account, an Emby Connect account, or an Emby or Jellyfin server by address. Portage has no account of its own and hosts no content.</p>
     <p>No server at all? Add a share from your NAS (SMB or WebDAV) or a folder of video files, and it appears as a library: browse, play, switch tracks and cast from it like any other source.</p>
 
-    <h2>Where do downloads go?</h2>
+    <h2 id="remote-access">Remote access</h2>
+    <p>For Jellyfin, Emby or a NAS share, open <b>Remote access</b> in Portage. Sign in to your Tailscale network or import a WireGuard configuration that reaches your server. Once connected, open your library as usual.</p>
+    <h2 id="ask">Ask your library</h2>
+    <p>Open <b>Ask</b> from Home and describe what you feel like watching. Portage suggests titles from your libraries and explains each pick. Ask requires Apple Intelligence.</p>
+    <h2 id="downloads">Where do downloads go?</h2>
     <ul>
       <li><strong>iPhone and iPad:</strong> the Files app, under <em>On My iPhone → Portage</em>.</li>
       <li><strong>Mac:</strong> the folder you pick the first time you download. Settings shows it and can move it.</li>
     </ul>
 
-    <h2>Casting</h2>
+    <h2 id="casting">Casting</h2>
     <ul>
       <li><strong>Chromecast and Google TV</strong> are found automatically on your network.</li>
       <li><strong>DLNA TVs and renderers</strong> are found automatically on your network, on iPhone, iPad and Mac.</li>
@@ -31,10 +40,13 @@ lastmod: 2026-10-18
       <li>On iPhone and iPad, Portage asks for Local Network access the first time you open the cast menu. Allow it, or the TVs on your network can't be found.</li>
     </ul>
 
-    <h2>A file won't play or cast</h2>
+    <h2 id="playback">A file won't play or cast</h2>
     <p>Some TVs and browsers can't decode every format. Portage offers to convert such files on the device: pick a preset for the device you're aiming at, or choose the codec and tracks yourself. The conversion runs in the background, checkpoints as it goes, and casts when it's ready.</p>
 
-    <h2>Changing audio or subtitles while casting</h2>
+    <p><a href="/specifications/">View specifications for formats, servers and devices</a>.</p>
+
+    <h2 id="tracks">Changing audio or subtitles while casting</h2>
     <p>Use the track menus in the player on your phone or Mac. On Chromecast, tracks inside the file switch without restarting playback. If a switch isn't possible on the current connection, Portage says why rather than silently changing how the film is being sent.</p>
+    </div>
   </div>
 </main>

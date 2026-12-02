@@ -55,35 +55,44 @@
     return paths;
   }
 
-  const hosts = Array.from(document.querySelectorAll("[data-ribbon]")).map((h) => ({ host: h, paths: build(h), on: true }));
-  const draw = (phase) => {
-    const cache = new Map();
-    for (const h of hosts) {
-      if (!h.on) continue;
-      for (const [r, node] of h.paths) {
-        if (!cache.has(r)) cache.set(r, wave(r, phase));
-        node.setAttribute("d", cache.get(r));
+  window.mountPortageRibbon = () => {
+    window.stopPortageRibbon?.();
+    const hosts = [...document.querySelectorAll("[data-ribbon]")].map((host) => ({ host, paths: build(host), on: true }));
+    let frame = 0, last = 0, seen;
+    window.stopPortageRibbon = () => {
+      cancelAnimationFrame(frame);
+      seen?.disconnect();
+      for (const { host } of hosts) host.querySelector(".ribbon-svg")?.remove();
+    };
+    if (!hosts.length) return;
+    const draw = (phase) => {
+      const cache = new Map();
+      for (const h of hosts) {
+        if (!h.on) continue;
+        for (const [r, node] of h.paths) {
+          if (!cache.has(r)) cache.set(r, wave(r, phase));
+          node.setAttribute("d", cache.get(r));
+        }
       }
-    }
+    };
+    draw(0);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    seen = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const h = hosts.find((item) => item.host === e.target);
+        if (h) h.on = e.isIntersecting;
+      }
+    });
+    hosts.forEach((h) => seen.observe(h.host));
+    const start = performance.now();
+    const tick = (now) => {
+      if (now - last >= 33) {
+        last = now;
+        draw(2 * Math.PI * (((now - start) % CYCLE) / CYCLE));
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
   };
-  draw(0);
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  const seen = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      const h = hosts.find((x) => x.host === e.target);
-      if (h) h.on = e.isIntersecting;
-    }
-  });
-  hosts.forEach((h) => seen.observe(h.host));
-  const start = performance.now();
-  let last = 0;
-  const tick = (now) => {
-    if (now - last >= 33) {
-      last = now;
-      draw(2 * Math.PI * (((now - start) % CYCLE) / CYCLE));
-    }
-    requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
+  window.mountPortageRibbon();
 })();

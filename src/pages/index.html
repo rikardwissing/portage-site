@@ -1,500 +1,747 @@
-title: Portage — your films on any TV, from Plex, Emby or Jellyfin
-description: Portage plays your own Plex, Emby or Jellyfin library on iPhone, iPad and Mac, and casts it to a Chromecast, a smart TV, AirPlay or any web browser, even a hotel's.
-og_title: Portage — your films on any TV
-og_description: Your own Plex, Emby or Jellyfin library, cast in full quality from your iPhone, iPad or Mac to whatever screen is in the room.
-lastmod: 2026-10-18
+title: Portage | Your player for Plex, Jellyfin, Emby and NAS
+description: Play your Plex, Jellyfin, Emby and NAS libraries on iPhone, iPad and Mac. Ask your library for a film. Reach Jellyfin, Emby and NAS with built-in Tailscale or WireGuard.
+og_title: Portage | Your media server player
+og_description: Play your own films on iPhone, iPad and Mac. Ask for a pick, watch with a friend or take your library away from home.
+og_image: /img/home-share.jpg
+lastmod: 2026-12-02
 
 <script type="application/ld+json">
 {
- "@context": "https://schema.org",
- "@type": "WebSite",
- "name": "Portage",
- "alternateName": "Portage: Media Server Player",
- "url": "https://portage.rikard.dev/"
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Portage",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "iOS 26, iPadOS 26, {{macos}} or later",
+  "description": "A media player for Plex, Jellyfin, Emby and NAS libraries on iPhone, iPad and Mac.",
+  "url": "https://portage.rikard.dev/",
+  "downloadUrl": "https://apps.apple.com/app/id6816252844",
+  "author": {"@type": "Person", "name": "Rikard Wissing"}
 }
 </script>
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "SoftwareApplication",
- "name": "Portage: Media Server Player",
- "alternateName": "Portage",
- "description": "A player and downloader for your own Plex, Emby or Jellyfin server. Stream, download for offline viewing, convert, and cast to Chromecast, DLNA TVs, AirPlay or any web browser.",
- "applicationCategory": "MultimediaApplication",
- "operatingSystem": "iOS 26, iPadOS 26, {{macos}} or later",
- "url": "https://portage.rikard.dev/",
- "downloadUrl": "https://apps.apple.com/app/id6816252844",
- "installUrl": "https://apps.apple.com/app/id6816252844",
- "image": "https://portage.rikard.dev/img/og.png",
- "screenshot": "https://portage.rikard.dev/img/hero-iphone.webp",
- "author": {
-  "@type": "Person",
-  "name": "Rikard Wissing"
- }
-}
-</script>
-<header class="hero home">
-<svg class="sprite" aria-hidden="true"><defs>
-  <symbol id="i-tv" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="12.5" rx="1.6"/><path d="M8 20.5h8"/><path d="M15.4 14.2a1.8 1.8 0 011.8 1.8M15.4 11.6a4.4 4.4 0 014.4 4.4"/></symbol>
-  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></symbol>
-  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 3.5 5.3 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.3-3.5-8.5s1-6 3.5-8.5z"/></symbol>
-  <symbol id="i-airplay" viewBox="0 0 24 24"><path d="M6 17H4.5A1.5 1.5 0 013 15.5v-9A1.5 1.5 0 014.5 5h15A1.5 1.5 0 0121 6.5v9a1.5 1.5 0 01-1.5 1.5H18"/><path d="M12 14l5 6H7z"/></symbol>
-  <symbol id="i-gauge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 12l3.5-3.5"/></symbol>
-  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M5 10v4M8.5 7v10M12 4v16M15.5 7v10M19 10v4"/></symbol>
-  <symbol id="i-bubble" viewBox="0 0 24 24"><path d="M4 5.5h16v10H9l-4 3.5v-3.5H4z"/></symbol>
-  <symbol id="i-rotate" viewBox="0 0 24 24"><rect x="7" y="9" width="10" height="11" rx="1.5"/><path d="M8 5.5a7 7 0 018 0M16 3.5v2h-2"/></symbol>
-</defs></svg>
-  <div class="ribbon" data-ribbon></div>
-  <div class="wrap">
-    <div class="home-grid">
-      <div class="home-copy">
-        <div class="chips servers" aria-label="Works with">
-          <span class="chip plex on" data-server="Plex">Plex</span><span class="chip emby" data-server="Emby">Emby</span><span class="chip jellyfin" data-server="Jellyfin">Jellyfin</span>
-        </div>
-        <h1>Your films on <span class="glow">any TV.</span></h1>
-        <p class="lede">Your own Plex, Emby or Jellyfin library, cast in full quality from your iPhone, iPad or Mac to whatever screen is in the room.</p>
-        <div class="home-cta">
-          {{badge}}
-          <a class="tour-button" href="/img/tour.mp4?v=2" data-tour><i aria-hidden="true"></i><span>Watch the tour <small>0:30</small></span></a>
-        </div>
-        <p class="release">Requires iOS 26 or {{macos}} · <a href="/whats-new/">Latest release {{latest_release}}</a></p>
-      </div>
-      <div class="scene-col">
-        <div class="scene-wrap">
-          <div class="scene s-cast s-play on-phone" id="scene" role="img" aria-label="Portage plays a film on an iPhone, an iPad or a Mac, then casts it to the TV, which carries on from the same moment">
-            <div class="sc-ambi" aria-hidden="true"><img src="/img/tos-poster.webp" alt="" width="1152" height="481"></div>
-            <svg class="sc-beam" viewBox="0 0 840 470" preserveAspectRatio="none" aria-hidden="true"><path class="sc-beam-phone" d="M232 280 C 250 220 300 190 370 180"/><path class="sc-beam-mac" d="M226 220 C 246 170 300 150 370 160"/><path class="sc-beam-ipad" d="M224 214 C 244 166 300 150 370 160"/></svg>
-            <div class="sc-tv">
-              <div class="sc-tv-screen">
-                <img class="sc-tv-poster" src="/img/tos-poster.webp" alt="" width="1152" height="481">
-                <video class="sc-tv-video" src="/img/tos-loop.mp4" poster="/img/tos-poster.webp" muted playsinline preload="none"></video>
-                <div class="rx rx-load">
-                  <span class="rx-mark"><img src="/img/icon-64.png" alt="" width="64" height="64">Portage</span>
-                  <img class="rx-poster" src="/img/tos-poster.webp" alt="" width="1152" height="481">
-                  <b class="rx-title">Tears of Steel</b>
-                  <span class="rx-spinner"></span>
-                </div>
-                <div class="rx rx-idle">
-                  <img class="rx-icon" src="/img/icon-180.png" alt="" width="180" height="180">
-                  <span class="rx-word">Portage</span>
-                  <b>Ready to cast</b>
-                  <small>Pick something in the app to play it here</small>
-                </div>
-                <span class="sc-tv-chip"><i></i><span class="sc-chip-text">Tears of Steel, from Plex</span></span>
-              </div>
+<a class="skip" href="#welcome-title">Skip to content</a>
+<main id="content">
+  <div class="experience">
+    <div class="stage" data-active="welcome">
+      {{masthead}}
+
+      <nav class="chapter-rail" aria-label="Scenes">
+        <a href="#welcome" aria-current="location"><span>Overview</span></a>
+        <a href="#ask"><span>Ask</span></a><a href="#remote"><span>Remote access</span></a>
+        <a href="#together"><span>Watch Together</span></a><a href="#formats"><span>Picture and sound</span></a>
+        <a href="#summary"><span>Features</span></a>
+        <a href="#get"><span>Get Portage</span></a>
+      </nav>
+      <a class="scroll-cue" href="#ask" hidden><span class="cue-label">Follow the light</span><i aria-hidden="true"></i><span class="cue-light" aria-hidden="true"></span></a>
+      <div class="chapter-track" aria-hidden="true"></div>
+      <div class="chapter-camera">
+      <div class="scenes">
+        <section id="welcome" class="scene home" data-panel="welcome" data-in-view aria-labelledby="welcome-title">
+          <span id="story" data-chapter-alias="welcome"></span>
+          <div class="shell home-layout">
+            <div class="hero-copy" data-stage-copy>
+              <h1 id="welcome-title" tabindex="-1"><span class="hero-display">Your new <em>player.</em></span> <span class="hero-servers">For Plex, Jellyfin, Emby and NAS.</span></h1>
+              <p>On iPhone, iPad and Mac.</p>
             </div>
-            <div class="sc-dev sc-phone">
-              <img class="sc-frame" src="/img/tos-iphone.webp" alt="" width="1800" height="882">
-              <div class="sc-scr sc-scr-phone">
-                <video class="sc-vid" src="/img/tos-loop.mp4" poster="/img/tos-poster.webp" muted playsinline preload="none"></video>
-                <div class="sc-back"><img src="/img/tos-poster.webp" alt="" width="1152" height="481"></div>
-                <div class="sc-chrome">
-                  <div class="sc-top">
-                    <span class="sc-chev"></span>
-                    <div class="sc-head"><b class="sc-title">Tears of Steel</b><span class="sc-badges"><em class="pink">MOV</em><em class="teal">H.264 · 720p</em><em class="brown">MP3</em></span></div>
+            <figure class="hero-device" data-scene-subject aria-label="Portage on iPad and iPhone">
+              <div class="product-ipad opening-product">
+                <div class="opening-body">
+                  <canvas aria-hidden="true"></canvas>
+                  <div class="opening-front">
+                    <img class="device-photo" src="img/ipad-base.webp" width="1500" height="1149" alt="" fetchpriority="high">
+                    <img class="tablet-film" src="img/film/interstellar-still.webp" width="1200" height="800" alt="Interstellar playing on iPad" fetchpriority="high">
                   </div>
-                  <svg class="sc-cast"><use href="#i-tv"/></svg>
-                  <div class="sc-mid"><span class="sc-skip">15</span><span class="sc-play"><i></i><svg class="sc-spin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle class="arc" cx="12" cy="12" r="9.5" pathLength="100"/></svg></span><span class="sc-skip">15</span></div>
-                  <div class="sc-scrub"><i></i><span class="sc-t1">1:09</span><span class="sc-t2">-11:05</span></div>
-                  <div class="sc-opts"><span><svg><use href="#i-gauge"/></svg>1×</span><span><svg><use href="#i-wave"/></svg><span class="sc-audio">English · MP3 · Stereo</span></span><span class="sc-subs dim"><svg><use href="#i-bubble"/></svg><span>Subtitles</span></span><span><svg><use href="#i-rotate"/></svg>Rotate</span></div>
                 </div>
-                <div class="sc-menu"><small>Devices</small><span><svg><use href="#i-tv"/></svg>Kök Display</span><span class="sc-lr"><svg><use href="#i-tv"/></svg>Living Room TV</span><span class="dim"><svg><use href="#i-search"/></svg>Still searching…</span><hr><span><svg><use href="#i-globe"/></svg>Web browser…</span><span><svg><use href="#i-airplay"/></svg>AirPlay</span></div>
-                <span class="sc-island"></span>
               </div>
-            </div>
-            <div class="sc-dev sc-ipad">
-              <img class="sc-frame" src="/img/ipad-base.webp" alt="" width="1500" height="1149">
-              <div class="sc-scr sc-scr-ipad">
-                <video class="sc-vid" src="/img/tos-loop.mp4" poster="/img/tos-poster.webp" muted playsinline preload="none"></video>
-                <div class="sc-back"><img src="/img/tos-poster.webp" alt="" width="1152" height="481"></div>
-                <div class="sc-chrome">
-                  <img class="sc-status" src="/img/ipad-status.webp" alt="" width="1376" height="38">
-                  <div class="sc-top">
-                    <span class="sc-chev"></span>
-                    <div class="sc-head"><b class="sc-title">Tears of Steel</b><span class="sc-badges"><em class="pink">MOV</em><em class="teal">H.264 · 720p</em><em class="brown">MP3</em></span></div>
+              <div class="product-iphone opening-product">
+                <div class="opening-body">
+                  <canvas aria-hidden="true"></canvas>
+                  <div class="opening-front case-front">
+                    <i class="opening-glint" aria-hidden="true"></i>
+                    <div class="feature-screen">
+                      <img class="phone-page is-shown" src="img/native-home.webp" width="680" height="1478" alt="Portage Home on iPhone with Continue Watching and Ask" fetchpriority="high">
+                    </div>
                   </div>
-                  <div class="sc-tools">
-                    <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="11" width="7" height="6" rx="1"/></svg>
-                    <svg class="sc-cast"><use href="#i-tv"/></svg>
-                  </div>
-                  <div class="sc-mid"><span class="sc-skip">15</span><span class="sc-play"><i></i><svg class="sc-spin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle class="arc" cx="12" cy="12" r="9.5" pathLength="100"/></svg></span><span class="sc-skip">15</span></div>
-                  <div class="sc-scrub"><i></i><span class="sc-t1">1:09</span><span class="sc-t2">-11:05</span></div>
-                  <div class="sc-opts"><span><svg><use href="#i-gauge"/></svg>1×</span><span><svg><use href="#i-wave"/></svg><span class="sc-audio">English · MP3 · Stereo</span></span><span class="sc-subs dim"><svg><use href="#i-bubble"/></svg><span>Subtitles</span></span></div>
-                  <span class="sc-grab"></span>
                 </div>
-                <div class="sc-menu"><small>Devices</small><span><svg><use href="#i-tv"/></svg>Kök Display</span><span class="sc-lr"><svg><use href="#i-tv"/></svg>Living Room TV</span><span class="dim"><svg><use href="#i-search"/></svg>Still searching…</span><hr><span><svg><use href="#i-globe"/></svg>Web browser…</span><span><svg><use href="#i-airplay"/></svg>AirPlay</span></div>
               </div>
+              <figcaption class="device-hint" hidden>Drag to turn</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section
+          id="ask"
+          class="scene ask"
+          data-panel="ask"
+          data-ask-step="0"
+          data-ask-phase="empty"
+          aria-labelledby="ask-title"
+        >
+          <div class="shell ask-layout">
+            <div class="ask-intro" data-stage-copy>
+              <p class="section-label">The AI-powered media player</p>
+              <h2 id="ask-title">Your library <em>answers.</em></h2>
             </div>
-            <div class="sc-dev sc-mac">
-              <img class="sc-frame" src="/img/mac-full.webp" alt="" width="1500" height="916">
-              <div class="sc-scr sc-scr-mac">
-                <video class="sc-vid" src="/img/tos-loop.mp4" poster="/img/tos-poster.webp" muted playsinline preload="none"></video>
-                <div class="sc-back"><img src="/img/tos-poster.webp" alt="" width="1152" height="481"></div>
-                <div class="sc-chrome">
-                  <div class="sc-top">
-                    <span class="sc-chev"></span>
-                    <div class="sc-head"><b class="sc-title">Tears of Steel</b><span class="sc-badges"><em class="pink">MOV</em><em class="teal">H.264 · 720p</em><em class="brown">MP3</em></span></div>
-                  </div>
-                  <div class="sc-tools">
-                    <svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg>
-                    <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="11" width="7" height="6" rx="1"/></svg>
-                    <svg class="sc-cast"><use href="#i-tv"/></svg>
-                    <svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>
-                  </div>
-                  <div class="sc-scrub"><i></i><span class="sc-t1">1:09</span><span class="sc-t2">-11:05</span></div>
-                  <div class="sc-mid"><span class="sc-skip">15</span><span class="sc-play"><i></i><svg class="sc-spin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle class="arc" cx="12" cy="12" r="9.5" pathLength="100"/></svg></span><span class="sc-skip">15</span></div>
+            <div class="ask-display">
+              <div id="ask-prompt" data-stage-copy>
+                <p class="ask-query"><span class="query-measure" aria-hidden="true"></span><span class="query-ink"><span id="mood">Something set in space</span><i class="ask-caret" aria-hidden="true"></i></span></p>
+              </div>
+              <div class="catalogue" data-scene-subject>
+                <p id="ask-status" class="sr" role="status"></p>
+                <div class="pick-deck">
+                  <div class="poster-wall" aria-hidden="true"></div>
+                  <ul id="results">
+                    <li
+                      data-library-title="Perfect Days"
+                      data-film-still-src="img/film/perfect-days-still.webp"
+                      data-compact
+                    >
+                      <img
+                        class="film-poster"
+                        src="img/film/perfect-days-poster.webp"
+                        width="284"
+                        height="426"
+                        alt=""
+                        decoding="async"
+                        loading="lazy"
+                      />
+                      <span class="tile-title">Perfect Days</span
+                      ><div class="pick-caption">
+                        <small class="source"></small><strong>Perfect Days</strong
+                        ><small class="reason"></small>
+                      </div>
+                    </li>
+                    <li
+                      data-fallback-pick="center" data-top-pick data-library-title="Arrival"
+                      data-film-still-src="img/film/arrival-still.webp"
+                      data-compact
+                    >
+                      <img
+                        class="film-poster"
+                        src="img/film/arrival-poster.webp"
+                        width="284"
+                        height="426"
+                        alt=""
+                        decoding="async"
+                      />
+                      <span class="tile-title">Arrival</span
+                      ><div class="pick-caption">
+                        <small class="source">Jellyfin</small><strong>Arrival</strong
+                        ><small class="reason">First contact, told as a mystery.</small>
+                      </div>
+                    </li>
+                    <li data-library-title="Severance" data-compact>
+                      <img
+                        class="film-poster"
+                        src="img/film/severance-poster.webp"
+                        width="284"
+                        height="426"
+                        alt=""
+                        decoding="async"
+                        loading="lazy"
+                      />
+                      <span class="tile-title">Severance</span
+                      ><div class="pick-caption">
+                        <small class="source"></small><strong>Severance</strong
+                        ><small class="reason"></small>
+                      </div>
+                    </li>
+                    <li
+                      data-library-title="The Prestige"
+                      data-film-still-src="img/film/the-prestige-still.webp"
+                      data-compact
+                    >
+                      <img
+                        class="film-poster"
+                        src="img/film/the-prestige-poster.webp"
+                        width="284"
+                        height="426"
+                        alt=""
+                        decoding="async"
+                        loading="lazy"
+                      />
+                      <span class="tile-title">The Prestige</span
+                      ><div class="pick-caption">
+                        <small class="source"></small><strong>The Prestige</strong
+                        ><small class="reason"></small>
+                      </div>
+                    </li>
+                    <li
+                      data-library-title="Past Lives"
+                      data-film-still-src="img/film/past-lives-still.webp"
+                    >
+                      <img
+                        class="film-poster"
+                        src="img/film/past-lives-poster.webp"
+                        width="284"
+                        height="426"
+                        alt=""
+                        decoding="async"
+                        loading="lazy"
+                      />
+                      <span class="tile-title">Past Lives</span
+                      ><div class="pick-caption">
+                        <small class="source"></small><strong>Past Lives</strong
+                        ><small class="reason"></small>
+                      </div>
+                    </li>
+                    <li data-library-title="Moon" data-compact>
+                      <img
+                        class="film-poster"
+                        src="img/film/moon-poster.webp"
+                        width="284"
+                        height="426"
+                        alt=""
+                        decoding="async"
+                        loading="lazy"
+                      />
+                      <span class="tile-title">Moon</span
+                      ><div class="pick-caption">
+                        <small class="source"></small><strong>Moon</strong><small class="reason"></small>
+                      </div>
+                    </li>
+                    <li
+                      data-library-title="Zodiac"
+                      data-film-still-src="img/film/zodiac-still.webp"
+                      data-compact
+                    >
+                      <img
+                        class="film-poster"
+                        src="img/film/zodiac-poster.webp"
+                        width="284"
+                        height="426"
+                        alt=""
+                        decoding="async"
+                        loading="lazy"
+                      />
+                      <span class="tile-title">Zodiac</span
+                      ><div class="pick-caption">
+                        <small class="source"></small><strong>Zodiac</strong
+                        ><small class="reason"></small>
+                      </div>
+                    </li>
+                    <li data-library-title="Dune">
+                      <img
+                        class="film-poster"
+                        src="img/film/dune-poster.webp"
+                        width="284"
+                        height="426"
+                        alt=""
+                        decoding="async"
+                        loading="lazy"
+                      />
+                      <span class="tile-title">Dune</span
+                      ><div class="pick-caption">
+                        <small class="source"></small><strong>Dune</strong><small class="reason"></small>
+                      </div>
+                    </li>
+                    <li
+                      data-fallback-pick="left" data-library-title="Alien"
+                      data-film-still-src="img/film/alien-still.webp"
+                      data-compact
+                    >
+                      <img
+                        class="film-poster"
+                        src="img/film/alien-poster.webp"
+                        width="284"
+                        height="426"
+                        alt=""
+                        decoding="async"
+                      />
+                      <span class="tile-title">Alien</span
+                      ><div class="pick-caption">
+                        <small class="source">Emby</small><strong>Alien</strong
+                        ><small class="reason">A distress call in deep space.</small>
+                      </div>
+                    </li>
+                    <li
+                      data-library-title="The Grand Budapest Hotel"
+                      data-film-still-src="img/film/the-grand-budapest-hotel-still.webp"
+                    >
+                      <img
+                        class="film-poster"
+                        src="img/film/the-grand-budapest-hotel-poster.webp"
+                        width="284"
+                        height="426"
+                        alt=""
+                        decoding="async"
+                        loading="lazy"
+                      />
+                      <span class="tile-title">The Grand Budapest Hotel</span
+                      ><div class="pick-caption">
+                        <small class="source"></small><strong>The Grand Budapest Hotel</strong
+                        ><small class="reason"></small>
+                      </div>
+                    </li>
+                    <li
+                      data-library-title="Knives Out"
+                      data-film-still-src="img/film/knives-out-still.webp"
+                      data-compact
+                    >
+                      <img
+                        class="film-poster"
+                        src="img/film/knives-out-poster.webp"
+                        width="284"
+                        height="426"
+                        alt=""
+                        decoding="async"
+                        loading="lazy"
+                      />
+                      <span class="tile-title">Knives Out</span
+                      ><div class="pick-caption">
+                        <small class="source"></small><strong>Knives Out</strong
+                        ><small class="reason"></small>
+                      </div>
+                    </li>
+                    <li data-library-title="Andor">
+                      <img
+                        class="film-poster"
+                        src="img/film/andor-poster.webp"
+                        width="284"
+                        height="426"
+                        alt=""
+                        decoding="async"
+                        loading="lazy"
+                      />
+                      <span class="tile-title">Andor</span
+                      ><div class="pick-caption">
+                        <small class="source"></small><strong>Andor</strong
+                        ><small class="reason"></small>
+                      </div>
+                    </li>
+                    <li
+                      data-library-title="Palm Springs"
+                      data-film-still-src="img/film/palm-springs-still.webp"
+                      data-compact
+                    >
+                      <img
+                        class="film-poster"
+                        src="img/film/palm-springs-poster.webp"
+                        width="284"
+                        height="426"
+                        alt=""
+                        decoding="async"
+                        loading="lazy"
+                      />
+                      <span class="tile-title">Palm Springs</span
+                      ><div class="pick-caption">
+                        <small class="source"></small><strong>Palm Springs</strong
+                        ><small class="reason"></small>
+                      </div>
+                    </li>
+                    <li data-library-title="The Martian" data-compact>
+                      <img
+                        class="film-poster"
+                        src="img/film/the-martian-poster.webp"
+                        width="284"
+                        height="426"
+                        alt=""
+                        decoding="async"
+                        loading="lazy"
+                      />
+                      <span class="tile-title">The Martian</span
+                      ><div class="pick-caption">
+                        <small class="source"></small><strong>The Martian</strong
+                        ><small class="reason"></small>
+                      </div>
+                    </li>
+                    <li data-library-title="Before Sunrise">
+                      <img
+                        class="film-poster"
+                        src="img/film/before-sunrise-poster.webp"
+                        width="284"
+                        height="426"
+                        alt=""
+                        decoding="async"
+                        loading="lazy"
+                      />
+                      <span class="tile-title">Before Sunrise</span
+                      ><div class="pick-caption">
+                        <small class="source"></small><strong>Before Sunrise</strong
+                        ><small class="reason"></small>
+                      </div>
+                    </li>
+                    <li
+                      data-library-title="Parks and Recreation"
+                      data-film-still-src="img/film/parks-and-recreation-still.webp"
+                    >
+                      <img
+                        class="film-poster"
+                        src="img/film/parks-and-recreation-poster.webp"
+                        width="284"
+                        height="426"
+                        alt=""
+                        decoding="async"
+                        loading="lazy"
+                      />
+                      <span class="tile-title">Parks and Recreation</span
+                      ><div class="pick-caption">
+                        <small class="source"></small><strong>Parks and Recreation</strong
+                        ><small class="reason"></small>
+                      </div>
+                    </li>
+                    <li
+                      data-fallback-pick="right" data-library-title="Interstellar"
+                      data-film-still-src="img/film/interstellar-still.webp"
+                      data-compact
+                    >
+                      <img
+                        class="film-poster"
+                        src="img/film/interstellar-poster.webp"
+                        width="284"
+                        height="426"
+                        alt=""
+                        decoding="async"
+                      />
+                      <span class="tile-title">Interstellar</span
+                      ><div class="pick-caption">
+                        <small class="source">NAS</small><strong>Interstellar</strong
+                        ><small class="reason">A long trip beyond Earth.</small>
+                      </div>
+                    </li>
+                    <li data-library-title="Jurassic Park">
+                      <img
+                        class="film-poster"
+                        src="img/film/jurassic-park-poster.webp"
+                        width="284"
+                        height="426"
+                        alt=""
+                        decoding="async"
+                        loading="lazy"
+                      />
+                      <span class="tile-title">Jurassic Park</span
+                      ><div class="pick-caption">
+                        <small class="source"></small><strong>Jurassic Park</strong
+                        ><small class="reason"></small>
+                      </div>
+                    </li>
+                    <li
+                      data-library-title="The Office"
+                      data-film-still-src="img/film/the-office-still.webp"
+                    >
+                      <img
+                        class="film-poster"
+                        src="img/film/the-office-poster.webp"
+                        width="284"
+                        height="426"
+                        alt=""
+                        decoding="async"
+                        loading="lazy"
+                      />
+                      <span class="tile-title">The Office</span>
+                      <div class="pick-caption">
+                        <small class="source"></small><strong>The Office</strong
+                        ><small class="reason"></small>
+                      </div>
+                    </li>
+                    <li
+                      data-library-title="Brooklyn Nine-Nine"
+                      data-film-still-src="img/film/brooklyn-nine-nine-still.webp"
+                    >
+                      <img
+                        class="film-poster"
+                        src="img/film/brooklyn-nine-nine-poster.webp"
+                        width="284"
+                        height="426"
+                        alt=""
+                        decoding="async"
+                        loading="lazy"
+                      />
+                      <span class="tile-title">Brooklyn Nine-Nine</span>
+                      <div class="pick-caption">
+                        <small class="source"></small><strong>Brooklyn Nine-Nine</strong
+                        ><small class="reason"></small>
+                      </div>
+                    </li>
+                    <li
+                      data-library-title="Lost in Translation"
+                      data-film-still-src="img/film/lost-in-translation-still.webp"
+                    >
+                      <img
+                        class="film-poster"
+                        src="img/film/lost-in-translation-poster.webp"
+                        width="284"
+                        height="426"
+                        alt=""
+                        decoding="async"
+                        loading="lazy"
+                      />
+                      <span class="tile-title">Lost in Translation</span
+                      ><div class="pick-caption">
+                        <small class="source"></small><strong>Lost in Translation</strong
+                        ><small class="reason"></small>
+                      </div>
+                    </li>
+                    <li data-library-title="Blade Runner 2049">
+                      <img
+                        class="film-poster"
+                        src="img/film/blade-runner-2049-poster.webp"
+                        width="284"
+                        height="426"
+                        alt=""
+                        decoding="async"
+                        loading="lazy"
+                      />
+                      <span class="tile-title">Blade Runner 2049</span
+                      ><div class="pick-caption">
+                        <small class="source"></small><strong>Blade Runner 2049</strong
+                        ><small class="reason"></small>
+                      </div>
+                    </li>
+                  </ul>
                 </div>
-                <span class="sc-pill"><svg><use href="#i-tv"/></svg>Casting to Living Room TV</span>
-                <div class="sc-menu"><small>Devices</small><span><svg><use href="#i-tv"/></svg>Kök Display</span><span class="sc-lr"><svg><use href="#i-tv"/></svg>Living Room TV</span><span class="dim"><svg><use href="#i-search"/></svg>Still searching…</span><hr><span><svg><use href="#i-globe"/></svg>Web browser…</span><span><svg><use href="#i-airplay"/></svg>AirPlay</span></div>
+              </div>
+              <div class="ask-sequence" data-stage-copy>
+                <span class="ask-steps" aria-hidden="true"><i></i><i></i></span>
+                <span class="ask-cue">Requires Apple Intelligence</span>
               </div>
             </div>
           </div>
-          <button type="button" class="sc-pause" aria-pressed="false" aria-label="Pause the animation" hidden><span></span></button>
-        </div>
-        <ol class="sc-steps">
-          <li data-step="watch">Watch on your iPhone</li>
-          <li data-step="menu">Pick the TV</li>
-          <li data-step="cast" class="on">It plays there</li>
-        </ol>
+        </section>
+
+        <section id="remote" class="scene remote" data-panel="remote" aria-labelledby="remote-title">
+          <div class="shell remote-layout">
+            <div class="remote-heading" data-stage-copy>
+              <div><p class="section-label">Remote access</p>
+              <h2 id="remote-title">Your home library,<br><em>from anywhere.</em></h2></div>
+              <p class="section-note">Built-in Tailscale and WireGuard for Jellyfin, Emby and NAS shares. No separate VPN app.</p>
+            </div>
+            <div class="remote-demo" data-scene-subject data-remote-phase="playing">
+              <div class="distance">
+                <div class="remote-place place-home">
+                  <div class="remote-shot">
+                    <span class="remote-location" aria-hidden="true"></span>
+                    <div class="remote-shelf">
+                      <strong>Home</strong>
+                      <div class="remote-posters">
+                        <img src="img/film/severance-poster.webp" width="284" height="426" alt="" decoding="async" />
+                        <img src="img/film/before-sunrise-poster.webp" width="284" height="426" alt="" decoding="async" />
+                        <div class="remote-pick"><span class="remote-takeoff" aria-hidden="true"></span><img class="remote-cover" src="img/film/arrival-poster.webp" width="284" height="426" alt="Arrival" decoding="async" /></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="endpoint" data-stage-copy>
+                    <small>At home</small><strong data-source>Jellyfin</strong>
+                  </div>
+                </div>
+                <div class="remote-place place-away">
+                  <div class="remote-shot">
+                    <span class="remote-location" aria-hidden="true"></span>
+                    <img
+                      src="img/film/arrival-still.webp"
+                      width="1280"
+                      height="720"
+                      alt="Still from Arrival"
+                      data-film-still
+                      decoding="async"
+                    />
+                  </div>
+                  <div class="playing-caption" data-stage-copy>
+                    <strong data-title>Arrival</strong>
+                    <div class="playing-time">
+                      <div class="meter" data-room-progress></div>
+                      <time data-time>18:24</time>
+                    </div>
+                  </div>
+                  <div class="endpoint away" data-stage-copy>
+                    <small>Away from home</small>
+                    <span class="remote-connection">
+                      <svg aria-hidden="true" width="13" height="15" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+                        <path class="lock-shackle" d="M4.6 8V5a3.4 3.4 0 0 1 6.8 0v3"/>
+                        <rect x="2.5" y="7.6" width="11" height="8" rx="2.2"/>
+                        <path d="M8 11v1.6"/>
+                      </svg>
+                      <span data-route-label>Encrypted via Tailscale</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="together"
+          class="scene together"
+          data-panel="together"
+          aria-labelledby="together-title"
+        >
+          <div class="shell watch-layout">
+            <div class="watch-demo" data-scene-subject data-watch-phase="synced">
+              <div class="watch-heading" data-stage-copy>
+                <h2 id="together-title">Watch <em>together.</em></h2>
+                <p>Send a link. Watch in sync from two places.</p>
+              </div>
+              <figure class="watch-playback">
+                <div class="watch-screen">
+                  <div class="receiver-pair" aria-hidden="true">
+                    <div class="receiver receiver-stockholm">
+                      <div class="receiver-focus">
+                        <img class="receiver-set" src="img/watch-in-sync.webp" width="1536" height="1024" alt="">
+                        <div class="receiver-glass">                  <ul class="tv-chat" data-room-chat aria-hidden="true">
+                    <li data-sender="alex"><b>Alex</b> <span>I love those hats.</span></li>
+                    <li data-sender="sam"><b>Sam</b> <span>I want one.</span></li>
+                  </ul>
+                  <span class="watch-reaction" aria-hidden="true"><i></i><small>Sam</small></span>
+                  <div class="tv-suggestion" aria-hidden="true">
+                    <img src="img/film/knives-out-poster.webp" width="284" height="426" alt="">
+                    <div><small data-suggest-event>Alex voted</small><b>Knives Out</b><span>2019 · for after this film</span>
+                      <div class="tv-votes"><i>S</i><i data-second-voter>A</i><strong data-vote-count>2 votes</strong></div>
+                    </div>
+                  </div>
+</div>
+                      </div>
+                      <span class="receiver-label"><b>Stockholm</b>Alex’s TV</span>
+                    </div>
+                    <div class="receiver receiver-london">
+                      <div class="receiver-focus">
+                        <img class="receiver-set" src="img/watch-in-sync.webp" width="1536" height="1024" alt="">
+                        <div class="receiver-glass"></div>
+                      </div>
+                      <span class="receiver-label"><b>London</b>Sam’s laptop</span>
+                    </div>
+                  </div>
+                  <div class="watch-places" aria-hidden="true">
+                    <div class="living-room your-room">
+                      <svg class="room-view" viewBox="0 0 768 1024" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                        <image href="img/watch-invitation.webp" width="1536" height="1024"/>
+                        <image class="room-playback" href="img/watch-in-sync.webp" width="1536" height="1024"/>
+                      </svg><span class="room-name"><b>Stockholm</b>Alex’s TV</span><span class="room-line"></span></div>
+                    <div class="living-room sams-room">
+                      <svg class="room-view" viewBox="768 0 768 1024" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                        <image href="img/watch-invitation.webp" width="1536" height="1024"/>
+                        <image class="room-playback" href="img/watch-in-sync.webp" width="1536" height="1024"/>
+                      </svg><span class="room-name"><b>London</b>Sam’s laptop</span><span class="room-line"></span></div>
+                  </div>
+                  <div class="room-invite" aria-hidden="true">
+                    <img src="img/film/the-grand-budapest-hotel-poster.webp" width="284" height="426" alt="">
+                    <div><small><img src="img/glyph.png" width="14" height="14" alt="">Portage</small><b>Watch Together</b><span>The Grand Budapest Hotel</span></div>
+                  </div>
+                </div>
+                <figcaption class="watch-caption">
+                  <div class="watch-endpoints"><span><i></i>Alex’s TV <small>Stockholm</small></span><span><i></i>Sam’s laptop <small>London</small></span></div>
+                  <div class="watch-now"><strong data-title>The Grand Budapest Hotel</strong><span class="sync-label"><i class="signal"></i><span data-sync-status role="status">In sync</span></span><time data-time>25:42</time></div>
+                  <div class="meter" data-room-progress></div>
+                </figcaption>
+              </figure>
+              <div class="watch-source" aria-hidden="true">
+                <div class="messages-credit"><i></i>Messages</div>
+                <div class="watch-controller">
+                  <div class="sender-label"><img src="img/glyph.png" width="18" height="18" alt=""><span><b data-watch-author>Sam</b> in Portage</span></div>
+                  <div class="casting-input">
+                    <i class="cast-heart"></i>
+                    <div class="cast-compose"><div class="cast-draft"><span>Message</span><i></i></div></div>
+                  </div>
+                  <div class="next-ballot"><img src="img/film/knives-out-poster.webp" width="284" height="426" alt=""><div><b>Knives Out</b><small>Sam suggested it for after this film</small></div><strong data-vote-action>Vote · 2</strong></div>
+                </div>
+              </div>
+              <div class="next-shelf" aria-hidden="true">
+                <div class="sender-label"><img src="img/glyph.png" width="18" height="18" alt=""><span><b>Sam</b> in Portage</span></div>
+                <h3>Suggest what's next</h3>
+                <p>Everyone in the room has these</p>
+                <div class="next-titles">
+                  <figure><img src="img/film/palm-springs-poster.webp" width="284" height="426" alt=""><figcaption>Palm Springs <small>2020</small></figcaption></figure>
+                  <figure class="next-pick"><img src="img/film/knives-out-poster.webp" width="284" height="426" alt=""><figcaption>Knives Out <small>2019</small></figcaption></figure>
+                  <figure><img src="img/film/past-lives-poster.webp" width="284" height="426" alt=""><figcaption>Past Lives <small>2023</small></figcaption></figure>
+                </div>
+              </div>
+              <div class="watch-packet" aria-hidden="true" hidden><b></b> <span></span></div>
+            </div>
+            <div class="sr">
+              <p>Alex sends an invite from Stockholm. Sam joins from London. The Grand Budapest Hotel plays in sync on Alex’s TV and Sam’s laptop.</p>
+              <p>Both see their chat and reactions over the film. Sam suggests Knives Out from the films they both have. Alex votes for it.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="formats" class="scene formats" data-panel="formats" aria-labelledby="formats-title">
+          <div class="shell formats-layout">
+            <div class="format-intro" data-stage-copy>
+              <p class="section-label">Picture and sound</p>
+              <h2 id="formats-title">Movie <em>night.</em></h2>
+              <p>Play in HDR with Dolby Digital or DTS surround on supported devices.</p>
+            </div>
+            <figure class="format-cinema" data-scene-subject>
+              <div class="format-picture">
+                <img src="img/film/alien-still.webp" alt="Ripley inside her space suit in Alien." width="1193" height="800" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="format-audio">
+                <span class="format-film">Alien <small>1979</small></span>
+                <ul class="channel-meter" aria-label="Activity on the six surround channels">
+                  <li data-channel="left"><abbr title="Front left">L</abbr><i></i></li>
+                  <li data-channel="centre"><abbr title="Centre">C</abbr><i></i></li>
+                  <li data-channel="right"><abbr title="Front right">R</abbr><i></i></li>
+                  <li data-channel="surround-left"><abbr title="Left surround">Ls</abbr><i></i></li>
+                  <li data-channel="sub"><abbr title="Low-frequency effects">LFE</abbr><i></i></li>
+                  <li data-channel="surround-right"><abbr title="Right surround">Rs</abbr><i></i></li>
+                </ul>
+                <span class="format-track">HDR <i aria-hidden="true"></i> Dolby Digital 5.1</span>
+              </figcaption>
+            </figure>
+            <dl class="format-list" data-stage-copy>
+              <div><dt>Video</dt><dd>H.264, HEVC, AV1</dd></div>
+              <div><dt>Audio</dt><dd>Dolby Digital Plus, Dolby TrueHD, DTS</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <section class="scene summary" id="summary" data-panel="summary" aria-labelledby="summary-title">
+          <span id="features" data-chapter-alias="summary"></span><span id="cast" data-chapter-alias="summary"></span>
+          <div class="shell summary-layout">
+            <h2 id="summary-title">In the <em>player.</em></h2>
+            <ul class="feature-list">
+              <li><div><strong>Remote access</strong><span>Tailscale or WireGuard for Jellyfin, Emby and NAS.</span></div></li>
+              <li><div><strong>Ask your library</strong><span>Picks from your films and shows with Apple Intelligence.</span></div></li>
+              <li><div><strong>Original playback</strong><span>HDR, Dolby Digital, DTS and TrueHD on supported devices.</span></div></li>
+              <li><div><strong>On-device transcoding</strong><span>Your iPhone, iPad or Mac can transcode for the TV. Your NAS serves the file.</span></div></li>
+              <li><div><strong>Casting</strong><span>AirPlay, Chromecast, smart TVs or a browser with a code.</span></div></li>
+              <li><div><strong>Watch Together</strong><span>Watch in sync, chat and vote on what to play next.</span></div></li>
+              <li><div><strong>Offline viewing</strong><span>Download films and episodes before you go.</span></div></li>
+              <li><div><strong>One Home</strong><span>Browse all your servers and NAS shares together.</span></div></li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="scene finish" id="get" data-panel="get" aria-labelledby="get-title">
+          <span id="guides" data-chapter-alias="get"></span>
+          <div class="shell finish-layout">
+            <div class="finish-copy" data-stage-copy>
+              <h2 id="get-title">Get it <em>today.</em></h2>
+              <p>Portage for iPhone, iPad and Mac.</p>
+              <a class="store" href="{{app_link}}"
+                ><img src="img/app-store-badge.svg" width="156" alt="Download on the App Store"
+              /></a>
+            </div>
+            <div class="phone-dock" data-scene-subject>
+              <i class="phone-shadow" aria-hidden="true"></i>
+              <div class="phone-demo">
+                <canvas class="phone-metal" aria-hidden="true"></canvas>
+                <div class="phone-orbit">
+                  <div class="case-front"><div class="feature-screen">
+                      <img class="phone-still" alt="" hidden>
+                      <video class="phone-page is-shown" data-phone-feature="ask" data-src="img/phone-ask.mp4?v=2" poster="img/phone-ask-home.webp" muted playsinline preload="none" aria-label="Opening Ask from Home, asking for something set in space and seeing three library picks"></video>
+                      <video class="phone-page landscape-page" data-phone-feature="player" data-src="img/phone-player.mp4" poster="img/phone-player.webp" muted playsinline preload="none" aria-label="Rings of Saturn playing in landscape, followed by Portage’s Cast menu"></video>
+                      <video class="phone-page" data-phone-feature="together" data-src="img/phone-together.mp4" poster="img/native-cast-you-both.webp" muted playsinline preload="none" aria-label="Alex sends a message and Sam replies in Portage"></video>
+                      <img class="phone-page" data-phone-feature="remote" src="img/native-remote.webp" width="680" height="1478" alt="Portage Remote access with Tailscale and WireGuard connections" loading="lazy">
+                      <img class="phone-page" data-phone-feature="home" src="img/phone-home-last-ask.webp" width="680" height="1478" alt="Home showing Your last Ask, Something set in space, and the same three picks" loading="lazy">
+                  </div></div>
+                  <div class="case-back" aria-hidden="true"></div>
+                  <div class="case-edge" aria-hidden="true"></div>
+                </div>
+                <span class="phone-grip" aria-hidden="true"></span>
+              </div>
+              <div class="tour-caption"><span data-tour-feature>Ask from Home</span><small>Flick to spin</small><button class="phone-next" type="button">Next view</button></div>
+              <span class="sr" id="rotation-help">Drag to turn the iPhone. Flick to spin it and touch it to catch it. Use the arrow keys to turn it or Home to face forward.</span>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="projection" aria-hidden="true"><div class="projection-shot"></div><div class="projection-shot"></div></div>
+      <canvas class="story-ribbon" aria-hidden="true"></canvas>
+      <canvas class="chapter-effects" aria-hidden="true"></canvas>
+      <canvas class="flight-canvas" aria-hidden="true"></canvas>
+      <a class="light-next" href="#ask" aria-label="Continue to Ask your library" hidden></a>
       </div>
     </div>
-    <ul class="usps">
-      <li><span class="icon"><svg viewBox="0 0 24 24"><path d="M3 9V6.5A1.5 1.5 0 014.5 5h15A1.5 1.5 0 0121 6.5v11a1.5 1.5 0 01-1.5 1.5H14"/><path d="M3 12.5a6.5 6.5 0 016.5 6.5M3 15.8a3.2 3.2 0 013.2 3.2M3 19h.01"/></svg></span><b>Casts to any screen</b><span>Chromecast, smart TVs, or any browser, even a hotel’s or a car’s.</span></li>
-      <li><span class="icon"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M7.5 5v14M16.5 5v14M3.5 9.5h4M3.5 14.5h4M16.5 9.5h4M16.5 14.5h4"/></svg></span><b>MKV plays natively</b><span>AirPlay it to an Apple TV, like any other video on your iPhone.</span></li>
-      <li><span class="icon"><svg viewBox="0 0 24 24"><path d="M10.5 13.5L4 11l1.5-1.5 7 1L16 7a2 2 0 013 3l-3.5 3.5 1 7L15 22l-2.5-6.5L9 19v2l-1.5 1-1-3-3-1L5 17h2z"/></svg></span><b>Works in airplane mode</b><span>Download a film or a whole season. It plays with no connection.</span></li>
-      <li><span class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/></svg></span><b>Every server, one app</b><span>Plex, Emby and Jellyfin side by side, plus DLNA servers, network shares and folders.</span></li>
-    </ul>
   </div>
-</header>
-
-<main>
-  <section class="home-section" id="your-tv">
-    <div class="wrap">
-      <div class="head center">
-        <p class="eyebrow">Your TV</p>
-        <h2>What’s <span class="glow">in front of you?</span></h2>
-        <p class="lede">Pick the screen. Portage gets your film onto it.</p>
-      </div>
-      <div class="picker">
-        <div class="pick-options" role="group" aria-label="Pick a screen" hidden>
-          <button type="button" data-pick="chromecast" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9V6.5A1.5 1.5 0 014.5 5h15A1.5 1.5 0 0121 6.5v11a1.5 1.5 0 01-1.5 1.5H14"/><path d="M3 12.5a6.5 6.5 0 016.5 6.5M3 15.8a3.2 3.2 0 013.2 3.2M3 19h.01"/></svg>A Chromecast</button>
-          <button type="button" data-pick="smart-tv" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="12" rx="1.5"/><path d="M9 20h6M12 16.5V20"/></svg>A smart TV</button>
-          <button type="button" data-pick="hotel" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 20V9l9-5 9 5v11"/><path d="M9 20v-5h6v5"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg>A hotel or Airbnb TV</button>
-          <button type="button" data-pick="older-tv" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="9" rx="2"/><path d="M8 19h8"/></svg>An older TV or Apple TV</button>
-          <button type="button" data-pick="car" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 16V12l2-5h10l2 5v4"/><path d="M3.5 16h17v2.5h-17z"/><circle cx="7.5" cy="13.5" r=".6"/><circle cx="16.5" cy="13.5" r=".6"/></svg>A car</button>
-          <button type="button" data-pick="no-screen" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M10.5 13.5L4 11l1.5-1.5 7 1L16 7a2 2 0 013 3l-3.5 3.5 1 7L15 22l-2.5-6.5L9 19v2l-1.5 1-1-3-3-1L5 17h2z"/></svg>No screen at all</button>
-        </div>
-        <div class="pick-panels">
-          <section class="pick-panel" id="pick-chromecast">
-            <div class="pick-how">
-              <h3 class="pick-label">A Chromecast</h3>
-              <h4>It shows up on its own.</h4>
-              <ol>
-                <li>Tap the cast button in Portage and pick it</li>
-                <li>Seek, pause and switch audio and subtitles from your phone</li>
-                <li>MKV files play as they are</li>
-              </ol>
-              <a class="pick-more" href="/guides/jellyfin-chromecast-iphone/">Guide: Jellyfin to a Chromecast from an iPhone →</a>
-            </div>
-            <div class="pick-viz">
-              <div class="mock-tv"><img src="/img/sintel-poster.webp" alt="Sintel playing on a TV through a Chromecast" width="1152" height="491" loading="lazy"><span class="mock-badge">Chromecast</span></div>
-            </div>
-          </section>
-          <section class="pick-panel" id="pick-smart-tv">
-            <div class="pick-how">
-              <h3 class="pick-label">A smart TV</h3>
-              <h4>Most smart TVs show up by themselves.</h4>
-              <ol>
-                <li>Smart TVs that speak DLNA appear in the cast menu</li>
-                <li>Pick yours, and your phone is the remote</li>
-                <li>No luck? Open the TV’s web browser instead</li>
-              </ol>
-              <a class="pick-more" href="/guides/plex-chromecast-iphone/">Guide: Plex to a Chromecast or smart TV from an iPhone →</a>
-            </div>
-            <div class="pick-viz">
-              <img src="/img/tos-iphone.webp" alt="Portage on an iPhone held sideways, playing Tears of Steel, with the cast menu listing two TVs, a web browser and AirPlay" width="1800" height="882" loading="lazy">
-            </div>
-          </section>
-          <section class="pick-panel" id="pick-hotel">
-            <div class="pick-how">
-              <h3 class="pick-label">A hotel or Airbnb TV</h3>
-              <h4>Open its browser and type a code.</h4>
-              <ol>
-                <li>Open tv.rikard.dev in the TV’s browser</li>
-                <li>Pick Web browser in Portage and type the code it shows</li>
-                <li>Nothing to sign in on someone else’s TV</li>
-              </ol>
-              <a class="pick-more" href="/guides/hotel-tv/">Guide: your films on a hotel or Airbnb TV →</a>
-            </div>
-            <div class="pick-viz">
-              <div class="mock-tv tvpage" role="img" aria-label="tv.rikard.dev open in a TV's browser: Ready to cast, with the code K7M2QX"><div class="mock-in">
-                <span class="url">tv.rikard.dev</span>
-                <span class="ready"><img src="/img/icon-64.png" alt="" width="64" height="64" loading="lazy"><span class="word">Portage</span><b>Ready to cast</b><span class="screencode">K7M2QX</span><small>Enter this code in Portage</small></span>
-              </div></div>
-            </div>
-          </section>
-          <section class="pick-panel" id="pick-older-tv">
-            <div class="pick-how">
-              <h3 class="pick-label">An older TV or Apple TV</h3>
-              <h4>Portage makes a copy it can play.</h4>
-              <ol>
-                <li>Tap Convert and pick the TV, such as an older Apple TV</li>
-                <li>Your iPhone, iPad or Mac makes the copy. Nothing is uploaded</li>
-                <li>Play it on the TV with AirPlay or cast</li>
-              </ol>
-              <a class="pick-more" href="/guides/hotel-tv/#older-apple-tv">Guide: an older Apple TV in the rental →</a>
-            </div>
-            <div class="pick-viz">
-              <img src="/img/convert-ipad.webp" alt="The Convert sheet on iPad with presets for Apple TV 4K, Chromecast with Google TV and iPhone and iPad" width="1600" height="1227" loading="lazy">
-            </div>
-          </section>
-          <section class="pick-panel" id="pick-car">
-            <div class="pick-how">
-              <h3 class="pick-label">A car</h3>
-              <h4>Parked? Use the car’s browser.</h4>
-              <ol>
-                <li>Open tv.rikard.dev on the car’s screen</li>
-                <li>Type the code it shows into Portage</li>
-                <li>Watch while you charge</li>
-              </ol>
-              <a class="pick-more" href="/cast-to-car/">Guide: watch in your car →</a>
-            </div>
-            <div class="pick-viz">
-              <div class="mock-tv tvpage car" role="img" aria-label="tv.rikard.dev open in a parked car's browser: Ready to cast, with the code R2Q9MX"><div class="mock-in">
-                <span class="car-bar">Browser<span>Parked</span></span>
-                <span class="ready"><img src="/img/icon-64.png" alt="" width="64" height="64" loading="lazy"><span class="word">Portage</span><b>Ready to cast</b><span class="screencode">R2Q9MX</span><small>Enter this code in Portage</small></span>
-              </div></div>
-            </div>
-          </section>
-          <section class="pick-panel" id="pick-no-screen">
-            <div class="pick-how">
-              <h3 class="pick-label">No screen at all</h3>
-              <h4>Take it with you instead.</h4>
-              <ol>
-                <li>Download the original file or a smaller copy</li>
-                <li>It keeps going in the background</li>
-                <li>It plays in airplane mode, and it’s in the Files app</li>
-              </ol>
-              <a class="pick-more" href="/guides/offline-flight/">Guide: your library on a flight →</a>
-            </div>
-            <div class="pick-viz">
-              <img src="/img/download-menu.webp" alt="A film page on iPhone with the download menu open: Download Original, Download Transcoded, Download and Transcode" width="760" height="1551" loading="lazy">
-            </div>
-          </section>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="home-section" id="features">
-    <div class="wrap">
-      <div class="head center"><h2>Features</h2></div>
-      <ul class="features">
-        <li><span class="icon"><svg viewBox="0 0 24 24"><path d="M3 9V6.5A1.5 1.5 0 014.5 5h15A1.5 1.5 0 0121 6.5v11a1.5 1.5 0 01-1.5 1.5H14"/><path d="M3 12.5a6.5 6.5 0 016.5 6.5M3 15.8a3.2 3.2 0 013.2 3.2M3 19h.01"/></svg></span><div><b>Cast to any TV</b><p>Send a film to a Chromecast, a DLNA smart TV or AirPlay, and use your phone as the remote.</p></div></li>
-        <li><span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M10.2 8.8l5 3.2-5 3.2z"/></svg></span><div><b>Full quality</b><p>The picture reaches the screen exactly as your file has it, never re-encoded, whenever the screen can play it.</p></div></li>
-        <li><span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 3.5 5.3 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.3-3.5-8.5s1-6 3.5-8.5z"/></svg></span><div><b>Any browser</b><p>Open tv.rikard.dev on a hotel TV, a laptop or a car’s screen, type the code, and it plays.</p></div></li>
-        <li><span class="icon"><svg viewBox="0 0 24 24"><path d="M4 20L15 9M13 7l4 4"/><path d="M17 3v3M15.5 4.5h3M20 8v2M19 9h2M10 3v2M9 4h2"/></svg></span><div><b>Made for your TV</b><p>When a TV can’t play a file, your iPhone, iPad or Mac makes a copy it can. Nothing is uploaded.</p></div></li>
-        <li><span class="icon"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M7.5 5v14M16.5 5v14M3.5 9.5h4M3.5 14.5h4M16.5 9.5h4M16.5 14.5h4"/></svg></span><div><b>MKV, natively</b><p>MKV files play in Apple’s own player, so AirPlay to an Apple TV works like any other video.</p></div></li>
-        <li><span class="icon"><svg viewBox="0 0 24 24"><path d="M10.5 13.5L4 11l1.5-1.5 7 1L16 7a2 2 0 013 3l-3.5 3.5 1 7L15 22l-2.5-6.5L9 19v2l-1.5 1-1-3-3-1L5 17h2z"/></svg></span><div><b>Offline</b><p>Download a film or a whole season, pause any time, and watch it with no connection.</p></div></li>
-        <li><span class="icon"><svg viewBox="0 0 24 24"><path d="M5 9v6M9 6v12M13 9v6M17 7v10M21 10v4"/></svg></span><div><b>Every track</b><p>Switch audio and subtitles while it plays, from the menu you already know.</p></div></li>
-        <li><span class="icon"><svg viewBox="0 0 24 24"><rect x="9" y="4" width="6" height="16" rx="1.5"/><circle cx="12" cy="14" r="2"/><path d="M5 8.5a6 6 0 000 7M3 6a9.5 9.5 0 000 12M19 8.5a6 6 0 010 7M21 6a9.5 9.5 0 010 12"/></svg></span><div><b>Surround sound</b><p>Dolby Digital and Dolby Digital Plus play untouched, with Dolby Atmos passed through to a compatible receiver. DTS and TrueHD play as 5.1.</p></div></li>
-        <li><span class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/></svg></span><div><b>Every server</b><p>Plex, Emby and Jellyfin side by side, plus DLNA servers, a NAS share or a folder of files, in one library.</p></div></li>
-        <li><span class="icon"><svg viewBox="0 0 24 24"><path d="M5 5.5h14a1.5 1.5 0 011.5 1.5v8a1.5 1.5 0 01-1.5 1.5h-7l-4.5 3.5v-3.5H5A1.5 1.5 0 013.5 15V7A1.5 1.5 0 015 5.5z"/><path d="M12 8.5l.9 1.8 1.8.9-1.8.9-.9 1.8-.9-1.8-1.8-.9 1.8-.9z"/></svg></span><div><b>Ask what to watch</b><p>Say what you’re in the mood for and get picks from your own libraries. On devices with Apple Intelligence.</p></div></li>
-        <li><span class="icon"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v3.5h3.5"/><path d="M12 8v4l2.5 1.5"/></svg></span><div><b>Carry on anywhere</b><p>Where you stop is saved on your server, so you can pick up on any device.</p></div></li>
-        <li><span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="11" width="7" height="6" rx="1"/></svg></span><div><b>Picture in picture</b><p>Keep a film playing in a corner while you use other apps.</p></div></li>
-        <li><span class="icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span><div><b>Spotlight search</b><p>Find the films and episodes you’ve downloaded straight from Spotlight.</p></div></li>
-      </ul>
-      <div class="specs">
-        <h3>Specifications</h3>
-        <dl>
-          <dt>Plays</dt><dd>MP4, MOV, M4V and MKV as they are, and other files after a conversion on your device</dd>
-          <dt>Video</dt><dd>H.264 and HEVC, and AV1 on devices that decode it; other video after a conversion on your device</dd>
-          <dt>Sound</dt><dd>AAC, Dolby Digital, Dolby Digital Plus, FLAC, ALAC and MP3; DTS and TrueHD as 5.1</dd>
-          <dt>Subtitles</dt><dd>SRT, ASS/SSA and WebVTT, Blu-ray, DVD and DVB picture subtitles, and subtitles inside the file. Styled subtitles keep their look on the TV you cast to</dd>
-          <dt>Servers</dt><dd>Plex, Emby, Jellyfin and DLNA media servers, SMB and WebDAV shares, and folders of files</dd>
-          <dt>Casts to</dt><dd>AirPlay, Chromecast and Google TV, smart TVs over DLNA, and any web browser</dd>
-          <dt>Requires</dt><dd>iOS 26 or iPadOS 26, or {{macos}}</dd>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <div class="wrap" id="story">
-    <div class="story">
-      <div>
-        <p class="eyebrow">Why Portage exists</p>
-        <blockquote>“We were stuck in an Airbnb with an old Apple TV and couldn’t stream from Plex to it. So I built an app that could.”</blockquote>
-        <p class="by"><span class="avatar" aria-hidden="true">RW</span><span><b>Rikard Wissing</b><br>Developer, Portage</span></p>
-      </div>
-      <div class="trust">
-        <h3 class="eyebrow">Privacy first</h3>
-        <ul>
-          <li><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/></svg><span><b>Your sign-in stays on your device</b>Portage keeps your Plex, Emby or Jellyfin sign-in on your device, and talks only to your server and the screen you cast to.</span></li>
-          <li><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5"/></svg><span><b>The app collects nothing</b>No analytics and no tracking, anywhere in the app. <a href="/privacy/">Privacy policy</a></span></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-
-  <section class="home-section" id="faq">
-    <div class="wrap">
-      <div class="head center"><h2>Questions</h2></div>
-      <div class="questions">
-        <details open>
-          <summary>Do I need a media server?</summary>
-          <p>Portage plays from a Plex, Emby or Jellyfin server you already have. Without one, add a share on your NAS (SMB or WebDAV) or a folder of video files, and Portage turns it into a library of films and shows.</p>
-        </details>
-        <details>
-          <summary>Which TVs does it work with?</summary>
-          <p>Chromecast and Google TV, smart TVs on your Wi-Fi, Apple TV with AirPlay, and any screen with a web browser.</p>
-        </details>
-        <details>
-          <summary>How do I cast to a browser?</summary>
-          <p>Open tv.rikard.dev in any browser: a laptop, a smart TV, a car’s screen. Pick Web browser in Portage and type the code it shows, or scan it.</p>
-        </details>
-        <details>
-          <summary>Does it work away from home?</summary>
-          <p>Yes. If your server is reachable from outside, Portage reaches it the way the official apps do. If it isn’t, sign in to Tailscale in Portage or add your router’s WireGuard file, and your Jellyfin, Emby and network shares open from anywhere, with no VPN app. Downloads play with no connection at all.</p>
-        </details>
-        <details>
-          <summary>Is Portage made by Plex, Emby or Jellyfin?</summary>
-          <p>No. It works with their servers, but they don’t make or endorse it.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-{{get}}
 </main>
-
-<dialog class="tour-dialog" id="tour-dialog" aria-label="A 30-second tour of Portage">
-  <div class="tour-bar"><button type="button" class="tour-close" aria-label="Close the tour">×</button></div>
-  <video class="tour-video" id="tour-video" playsinline controls preload="none" width="1280" height="720"></video>
-</dialog>
-
-<script>
-(() => {
-  const scene = document.getElementById("scene");
-  if (!scene) return;
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const FILMS = {
-    tos: { title: "Tears of Steel", t1: "1:09", t2: "-11:05", at: 9.4, audio: "English · MP3 · Stereo", subs: "",
-      badges: [["pink", "MOV"], ["teal", "H.264 · 720p"], ["brown", "MP3"]] },
-    sintel: { title: "Sintel", t1: "4:52", t2: "-9:56", at: 32.9, audio: "English · AAC · Stereo", subs: "Off",
-      badges: [["blue", "MP4"], ["indigo", "HEVC · 1080p"], ["green", "AAC"]] }
-  };
-  const SERVERS = ["Plex", "Jellyfin", "Emby"];
-  const DEVICES = { phone: "iPhone", ipad: "iPad", mac: "Mac" };
-  const STATES = [["watch", 2600], ["menu", 1300], ["pick", 700], ["conn", 1800], ["cast", 4300], ["end", 800]];
-  const tv = scene.querySelector(".sc-tv-video");
-  const pause = document.querySelector(".sc-pause");
-  const steps = document.querySelectorAll(".sc-steps li");
-  let loop = -1, device = "phone", timer = 0, paused = false, visible = true;
-
-  const play = (v) => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
-  const media = (film) => ["/img/" + film + "-loop.mp4", "/img/" + film + "-poster.webp"];
-
-  function setLoop(n) {
-    device = Object.keys(DEVICES)[n % 3];
-    const film = n % 2 ? "sintel" : "tos";
-    const F = FILMS[film], server = SERVERS[Math.floor(n / 2) % 3], [src, poster] = media(film);
-    const dev = scene.querySelector(".sc-" + device);
-    Object.keys(DEVICES).forEach((d) => scene.classList.toggle("on-" + d, d === device));
-    if (device === "phone") dev.querySelector(".sc-frame").src = "/img/" + film + "-iphone.webp";
-    dev.querySelector(".sc-title").textContent = F.title;
-    dev.querySelector(".sc-badges").innerHTML = F.badges.map(([c, t]) => '<em class="' + c + '">' + t + "</em>").join("");
-    dev.querySelector(".sc-t1").textContent = F.t1;
-    dev.querySelector(".sc-t2").textContent = F.t2;
-    dev.querySelector(".sc-scrub i").style.width = F.at + "%";
-    const audio = dev.querySelector(".sc-audio");
-    if (audio) audio.textContent = F.audio;
-    const subs = dev.querySelector(".sc-subs");
-    if (subs) { subs.classList.toggle("dim", !F.subs); subs.lastChild.textContent = F.subs || "Subtitles"; }
-    dev.querySelector(".sc-back img").src = poster;
-    scene.querySelectorAll(".sc-tv-poster, .rx-poster, .sc-ambi img").forEach((img) => { img.src = poster; });
-    scene.querySelector(".rx-title").textContent = F.title;
-    [dev.querySelector(".sc-vid"), tv].forEach((v) => {
-      if (v.getAttribute("src") !== src) { v.poster = poster; v.src = src; }
-    });
-    scene.querySelector(".sc-chip-text").textContent = F.title + ", from " + server;
-    steps[0].textContent = "Watch on your " + DEVICES[device];
-    document.querySelectorAll(".servers [data-server]").forEach((chip) => {
-      chip.classList.toggle("on", chip.dataset.server === server);
-    });
-  }
-
-  function show(state) {
-    if (state === "watch") setLoop(++loop);
-    scene.classList.remove("s-watch", "s-menu", "s-pick", "s-conn", "s-cast", "s-play", "s-end");
-    ({ watch: ["s-watch"], menu: ["s-menu"], pick: ["s-pick"], conn: ["s-conn"], cast: ["s-cast", "s-play"], end: ["s-cast", "s-end"] })[state]
-      .forEach((c) => scene.classList.add(c));
-    const step = state === "watch" ? "watch" : state === "menu" || state === "pick" ? "menu" : "cast";
-    steps.forEach((li) => li.classList.toggle("on", li.dataset.step === step));
-    const dv = scene.querySelector(".sc-" + device + " .sc-vid");
-    if (state === "watch") { try { dv.currentTime = 0; } catch (e) {} play(dv); tv.pause(); }
-    if (state === "conn") dv.pause();
-    if (state === "cast") { try { tv.currentTime = dv.currentTime || 0; } catch (e) {} play(tv); }
-    if (state === "end") tv.pause();
-  }
-
-  function run(i) {
-    show(STATES[i][0]);
-    timer = setTimeout(() => run((i + 1) % STATES.length), STATES[i][1]);
-  }
-  function stop() {
-    clearTimeout(timer);
-    timer = 0;
-    scene.querySelectorAll("video").forEach((v) => v.pause());
-  }
-  function sync() {
-    if (paused || !visible || document.hidden) { if (timer) stop(); }
-    else if (!timer) run(0);
-  }
-
-  if (still) return;
-  pause.hidden = false;
-  pause.addEventListener("click", () => {
-    paused = !paused;
-    pause.setAttribute("aria-pressed", String(paused));
-    pause.setAttribute("aria-label", paused ? "Play the animation" : "Pause the animation");
-    sync();
-  });
-  new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; sync(); }).observe(scene);
-  document.addEventListener("visibilitychange", sync);
-})();
-
-(() => {
-  const options = document.querySelector(".pick-options");
-  if (!options) return;
-  const picker = options.parentNode;
-  picker.classList.add("live");
-  options.hidden = false;
-  const select = (id) => {
-    options.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.pick === id)));
-    picker.querySelectorAll(".pick-panel").forEach((p) => { p.hidden = p.id !== "pick-" + id; });
-  };
-  options.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-pick]");
-    if (b) select(b.dataset.pick);
-  });
-  select("chromecast");
-})();
-
-(() => {
-  const dialog = document.getElementById("tour-dialog");
-  const link = document.querySelector("[data-tour]");
-  if (!dialog || !link || !dialog.showModal) return;
-  const video = document.getElementById("tour-video");
-  link.addEventListener("click", (e) => {
-    e.preventDefault();
-    if (!video.getAttribute("src")) { video.poster = "/img/tour-poster.webp?v=2"; video.src = "/img/tour.mp4?v=2"; }
-    dialog.showModal();
-    try { video.currentTime = 0; } catch (err) {}
-    const p = video.play();
-    if (p && p.catch) p.catch(() => {});
-  });
-  dialog.querySelector(".tour-close").addEventListener("click", () => dialog.close());
-  dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
-  dialog.addEventListener("close", () => video.pause());
-})();
-</script>
