@@ -7436,12 +7436,12 @@ function measureStage() {
       originY: watchBox.y,
     },
   };
-  const columns =
-    getComputedStyle(posterWall).gridTemplateColumns.split(" ").length;
+  const shelfWidth = posterWall.clientWidth;
+  const shelfPositions = library.map(({ slot }) =>
+    slot.offsetLeft / Math.max(1, shelfWidth - slot.offsetWidth));
   library.forEach(({ slot }, i) => {
-    const column = i % columns;
     const wave =
-      Math.cos((column / (Math.max(2, columns) - 1)) * Math.PI * 2 + 0.35) *
+      Math.cos(shelfPositions[i] * Math.PI * 2 + 0.35) *
       Math.min(19, width * 0.029);
     slot.style.setProperty("--shelf-wave", wave.toFixed(1) + "px");
   });
@@ -8540,8 +8540,6 @@ function markChapter(index) {
     lightButton.href = next.hash;
     if (index !== 0) lightButton.setAttribute("aria-label", "Continue to " + next.textContent);
   }
-  if (index === askIndex)
-    for (const { poster } of library) poster.loading = "eager";
 }
 function drawSceneEffects(index, offset, draw) {
   if (index !== flightView.from && index !== flightView.to) return;
@@ -8557,7 +8555,9 @@ function drawSceneEffects(index, offset, draw) {
 function advanceChapter(name, dt) {
   const previous = elapsed.get(name) || 0;
   const duration = durations[name] || 0;
-  const current = Math.min(duration, previous + Math.min(dt, 100));
+  // The clock pauses when the tab is hidden. Slow visible frames should still
+  // advance typing, poster lifts and recordings by the time the viewer waited.
+  const current = Math.min(duration, previous + dt);
   if (current !== previous || !elapsed.has(name)) {
     elapsed.set(name, current);
     showChapterTime(name, current);
@@ -8610,8 +8610,8 @@ function update(now) {
   if (launchLight && (travelDirection < 0 || (landed && index !== 0) ||
       (landed && index === 0 && now - launchLight.at > 700))) launchLight = null;
   if (landed) {
+    advanceChapter(name, lastLanding === index ? frameTime : 0);
     lastLanding = index;
-    advanceChapter(name, frameTime);
   }
   setScrollCue(landed && (elapsed.get(name) || 0) >= cueTimes[name]);
   syncPhonePlayback(landed && name === "get");
