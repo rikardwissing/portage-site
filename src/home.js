@@ -718,7 +718,7 @@ const phoneCuts = [
   {
     feature: "ask",
     label: "Ask your library",
-    duration: 10500,
+    duration: 12850,
     offset: 1.9,
     still: "img/ask-results.webp",
   },
@@ -2141,6 +2141,7 @@ function measureFlightStops(bounds) {
   const ink = box(askIndex, askCaret.parentElement);
   const print = box(formatsIndex, formatDisplay.querySelector(".format-picture"));
   const badge = box(finishIndex, panels[finishIndex].querySelector(".store img"));
+  const badgeGap = Math.min(3.2, badge.h * .07);
   const rows = [];
   delete featureList.dataset.lightRow;
   for (const item of featureList.children) {
@@ -2164,7 +2165,11 @@ function measureFlightStops(bounds) {
     playerExit: ribbon.compact ? spot(screen, .44, 1) : spot(screen, .998, .87),
     rows,
     dock: spot(box(finishIndex, phoneDock), .10, .72),
-    badge: { x: badge.x + badge.w / 2, y: badge.y + badge.h / 2, rx: badge.w / 2 + badge.h * .46, ry: badge.h * .96, radius: badge.h * .62 },
+    badge: {
+      x: badge.x + badge.w / 2, y: badge.y + badge.h / 2,
+      rx: badge.w / 2 + badgeGap, ry: badge.h / 2 + badgeGap,
+      radius: badge.h * .175 + badgeGap,
+    },
   };
   flightStops = [marks.rim, marks.empty, marks.source, marks.sender, marks.tv, rows[0], marks.dock]
     .map((mark, i) => ({ x: chapterOffsets[i] + mark.x, y: mark.y }));

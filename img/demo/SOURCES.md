@@ -38,7 +38,7 @@ The seven fictional film stills and fourteen library cover images were generated
 
 ## App and room pictures
 
-- The opening playback and Home pictures, Ask recording, results and saved Home card were captured from Portage on iOS with the demo library. The recommendation provider and accounts were staged. The closing Cast recording uses the original Saturn animation.
+- The opening playback and Home pictures, Ask recording, results and saved Home card were captured from Portage on iOS with the demo library. The recommendation provider and accounts were staged. The iPhone Ask take opens from a populated Home. The keyboard and text field are native, with the question entered character by character. The closing Cast recording uses the original Saturn animation.
 - Watch Together uses original generated portraits and interiors of fictional participants. The connected rooms were rebuilt from the blank displays with the same Hat Exchange frame placed in both. The controller recording uses Portage’s chat UI. Its film title was set to match the shared picture.
 - The remote-access setting, the message composer and keyboard come from Portage running on iOS. The NAS room, away room and the two locations during the transitions are original scenes generated for the site.
 - The opening uses Portage’s interactive iPad and iPhone models. The iPad glass displays a landscape capture from Portage on a 13-inch iPad simulator, and the iPhone shows the native Home capture. The closing iPhone displays the app recordings. The social preview is a capture of the opening. The press kit uses Portage’s brand artwork. The App Store link uses Apple’s supplied badge artwork.
