@@ -84,35 +84,35 @@ posterWall.replaceChildren(...library.map(({ slot }) => slot));
 const groups = {
   space: [
     [
-      "Arrival",
-      "A first encounter that turns on a single word.",
+      "Night Relay",
+      "An astronomer listens for a signal in the desert.",
       "Jellyfin",
       6960,
     ],
     [
-      "Interstellar",
-      "A father follows a signal beyond our solar system.",
+      "Rings of Saturn",
+      "Drift through the rings of a distant planet.",
       "NAS",
       10140,
     ],
-    ["Alien", "One distress call. An unwelcome passenger.", "Emby", 7020],
+    ["Violet Meridian", "A weather probe follows a storm around a planet.", "Emby", 7020],
   ],
   quiet: [
     [
-      "Perfect Days",
-      "Tokyo, a cassette player and the same daily route.",
+      "The Ferry Home",
+      "One last crossing before the island wakes.",
       "Jellyfin",
       7440,
     ],
     [
-      "Past Lives",
-      "Childhood friends have one week in New York.",
+      "Paper Windows",
+      "An afternoon in a bookbinder’s workshop.",
       "Emby",
       6360,
     ],
     [
-      "Lost in Translation",
-      "Two insomniacs find each other in Tokyo.",
+      "After the Rain",
+      "The last tram rolls through a sleeping city.",
       "NAS",
       6120,
     ],
@@ -152,11 +152,11 @@ let featuredPosters = [];
 
 let selected = groups.space[0];
 const pictureFocus = {
-  Arrival: [0.34, 0.5],
-  Alien: [0.5, 0.08],
-  "Perfect Days": [0.5, 0.08],
+  "Night Relay": [0.50, 0.50],
+  "Violet Meridian": [0.50, 0.48],
+  "The Ferry Home": [0.48, 0.50],
 };
-let remoteFocus = pictureFocus.Arrival;
+let remoteFocus = pictureFocus["Night Relay"];
 let remoteSeconds = 1104;
 const watchStart = 1542;
 const watchDuration = 6000;
@@ -712,7 +712,7 @@ function measure(source, container) {
 
 const phoneDock = phone.closest(".phone-dock");
 const phoneCaption = phoneDock.querySelector("[data-tour-feature]");
-const phoneModel = mountPhoneModel(phoneDock);
+const demoCard = mountDemoCard(phoneDock);
 const phoneCuts = [
   { feature: "start", label: "Ask from Home", duration: 1900, page: "ask" },
   {
@@ -720,7 +720,7 @@ const phoneCuts = [
     label: "Ask your library",
     duration: 10500,
     offset: 1.9,
-    still: "img/native-ask.webp",
+    still: "img/ask-results.webp",
   },
   { feature: "player", label: "Landscape playback", duration: 6000 },
   {
@@ -785,7 +785,7 @@ function showPhone(time) {
     page.classList.toggle("is-shown", page === activePhonePage);
     page.setAttribute("aria-hidden", String(page !== activePhonePage));
   }
-  phoneModel.landscape(activePhonePage.classList.contains("landscape-page"));
+  demoCard.landscape(activePhonePage.classList.contains("landscape-page"));
   phoneFilm =
     activePhonePage instanceof HTMLVideoElement ? activePhonePage : null;
 }
@@ -2164,7 +2164,7 @@ function measureFlightStops(bounds) {
     playerExit: ribbon.compact ? spot(screen, .44, 1) : spot(screen, .998, .87),
     rows,
     dock: spot(box(finishIndex, phoneDock), .10, .72),
-    badge: { x: badge.x + badge.w / 2, y: badge.y + badge.h / 2, rx: badge.w / 2 + 6, ry: badge.h / 2 + 6, radius: badge.h * .155 + 6 },
+    badge: { x: badge.x + badge.w / 2, y: badge.y + badge.h / 2, rx: badge.w / 2 + badge.h * .46, ry: badge.h * .96, radius: badge.h * .62 },
   };
   flightStops = [marks.rim, marks.empty, marks.source, marks.sender, marks.tv, rows[0], marks.dock]
     .map((mark, i) => ({ x: chapterOffsets[i] + mark.x, y: mark.y }));
@@ -2551,11 +2551,11 @@ function markChapter(index) {
       resetLibrary();
       askExample = -1;
     }
-    if (panel.dataset.panel === "get") phoneModel.reset();
+    if (panel.dataset.panel === "get") demoCard.reset();
     elapsed.set(panel.dataset.panel, 0);
     showChapterTime(panel.dataset.panel, 0);
   } else if (!motion && panel.dataset.panel === "get") {
-    phoneModel.reset();
+    demoCard.reset();
     showPhone(0);
   }
   stage.dataset.active = panel.dataset.panel;
@@ -2800,8 +2800,7 @@ stage.addEventListener(
     const stop = index >= 0 ? chapterAnchor(index).getBoundingClientRect() : null;
     const atRest = stop && document.documentElement.classList.contains("motion") &&
       !stage.hasAttribute("data-crossing") && Math.abs(stop.top) < 3 && stop.height <= innerHeight + 3;
-    contact = { x: touch.clientX, y: touch.clientY, page: atRest ? index : null,
-      device: !!event.target.closest(".opening-product") };
+    contact = { x: touch.clientX, y: touch.clientY, page: atRest ? index : null };
   },
   { passive: true },
 );
@@ -2814,7 +2813,7 @@ stage.addEventListener(
     const touch = event.changedTouches[0];
     const dx = touch.clientX - start.x, dy = touch.clientY - start.y;
     if (Math.abs(dx) > 72 && Math.abs(dx) > 2.4 * Math.abs(dy)) {
-      if (!start.device) stepChapter(dx < 0 ? 1 : -1);
+      stepChapter(dx < 0 ? 1 : -1);
       return;
     }
     // Let the browser pan during the gesture. A deliberate short swipe from a
@@ -2840,7 +2839,7 @@ for (const type of ["pointermove", "pointerdown"]) {
     type,
     (event) => {
       if (!event.isPrimary || !preference.matches || !ribbon) return;
-      if (event.target.closest(".opening-product,.phone-dock,button,a,summary,nav")) {
+      if (event.target.closest(".phone-dock,button,a,summary,nav")) {
         ribbonPointer = undefined;
         return;
       }
@@ -2924,4 +2923,3 @@ window.addEventListener("pagehide", () => {
 });
 document.fonts?.ready.then(invalidateGeometry);
 changeMode();
-mountOpeningDevices(panels[0]);

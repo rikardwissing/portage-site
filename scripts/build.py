@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-import base64
 import datetime
 import json
 import re
@@ -109,15 +108,12 @@ def out_file(path):
 def build():
     layout = (SRC / "layout.html").read_text()
     home_layout = (SRC / "home-layout.html").read_text()
-    phone_texture = base64.b64encode((SRC / "phone-finish.webp").read_bytes()).decode("ascii")
-    phone_model = (SRC / "phone-model.js").read_text().replace("__PHONE_FINISH__", "data:image/webp;base64," + phone_texture)
     masthead = (SRC / "masthead.html").read_text().strip()
     masthead_css = (SRC / "masthead.css").read_text().strip()
     strand = (SRC / "strand.svg").read_text().strip()
     home = {
         "home_css": (SRC / "home.css").read_text().rstrip() + "\n" + masthead_css,
-        "home_js": "\n\n".join((phone_model.rstrip(), (SRC / "opening-devices.js").read_text().rstrip(),
-                                  (SRC / "home.js").read_text().rstrip())),
+        "home_js": "\n\n".join((SRC / name).read_text().rstrip() for name in ("demo-card.js", "home.js")),
     }
     illustrations = dict(re.findall(r'<template id="(\w+)">(.*?)</template>',
                                     (SRC / "guide-illustrations.html").read_text(), re.S))

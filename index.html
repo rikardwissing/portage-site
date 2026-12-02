@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="Portage">
 <meta property="og:title" content="Portage | Your media server player">
 <meta property="og:description" content="Play your own films on iPhone, iPad and Mac. Ask for a pick, watch with a friend or take your library away from home.">
-<meta property="og:image" content="https://portage.rikard.dev/img/home-share.jpg">
+<meta property="og:image" content="https://portage.rikard.dev/img/portage-share.jpg">
 <meta property="og:url" content="https://portage.rikard.dev/">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
@@ -1705,47 +1705,26 @@ h2 em {
   }
 }
 
-/* The opening devices share a baseline and a narrow overlap at the iPad's bezel. */
+/* Two unframed captures show the player and library at their native proportions. */
 .hero-device {
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-columns: minmax(0, 76fr) minmax(0, 6fr) minmax(0, 18fr);
-  align-items: end;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .255fr);
+  align-items: center;
+  gap: clamp(6px, .75vw, 14px);
   justify-self: end;
   width: min(100%, 875px);
   min-width: 0;
 }
-.hero-device::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset-inline: 1%;
-  bottom: -5px;
-  height: clamp(6px, 0.85vw, 12px);
-  background:
-    radial-gradient(ellipse 44% 42% at 42% 45%, #04080dcc, transparent),
-    radial-gradient(ellipse 13% 38% at 88% 52%, #03070dc9, transparent);
-  filter: blur(2px);
-  pointer-events: none;
-}
-.product-ipad,
-.product-iphone {
-  grid-row: 1;
+.product-ipad, .product-iphone img {
+  display: block;
   width: 100%;
-  min-width: 0;
-}
-.product-ipad {
-  position: relative;
-  grid-column: 1 / 3;
-  aspect-ratio: 1500 / 1149;
-}
-.product-iphone {
-  z-index: 1;
-  grid-column: 2 / 4;
   height: auto;
-  filter: drop-shadow(-2px 2px 4px #04081063);
+  border-radius: clamp(3px, .65vw, 12px);
+  box-shadow: 0 0 0 1px #bdd7ff26, 0 14px 36px #02050b66;
 }
+.product-iphone { position: relative; min-width: 0; }
 @media (min-width: 761px) and (max-width: 1050px) and (orientation: portrait) {
   .hero-device {
     justify-self: center;
@@ -1757,22 +1736,6 @@ h2 em {
     justify-self: center;
     width: min(100%, 536px, 70svh);
   }
-}
-.device-photo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-}
-.tablet-film {
-  position: absolute;
-  inset: 5.13% 4.133%;
-  width: 91.734%;
-  height: 89.74%;
-  object-fit: cover;
-  object-position: 50% 43%;
-  border-radius: 2% / 2.7%;
 }
 .remote::before,
 .together::before {
@@ -2517,8 +2480,7 @@ html:not(.enhanced) .light-next {
   width: 9.2%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: #0a0b1d url("img/native-cast-you-joined.webp") 38.3% 89.25% /
-    1087% auto no-repeat;
+  background: #0a0b1d url("img/chat-heart.webp") center / 100% 100% no-repeat;
   box-shadow: 0 1px 8px #06050d3b;
   opacity: 0;
 }
@@ -2528,14 +2490,12 @@ html:not(.enhanced) .light-next {
   aspect-ratio: 680 / 86;
   overflow: hidden;
   border-radius: 100px;
-  background: #0a0b1d url("img/native-cast-you-joined.webp") center 95.62% /
-    100% auto no-repeat;
+  background: #0a0b1d url("img/chat-composer.webp") center / 100% 100% no-repeat;
   box-shadow: 0 5px 21px #06050d35;
 }
 /* These crops are the composer's actual suggest and send controls. */
 .cast-compose[data-writing] {
-  background-image: url("img/native-cast-you-typing.webp");
-  background-position: center 59.91%;
+  background-image: url("img/chat-composing.webp");
 }
 .cast-draft {
   position: absolute;
@@ -2926,41 +2886,25 @@ html:not(.enhanced) .light-next {
 .phone-orbit {
   transform-style: preserve-3d;
 }
-.phone-metal {
-  position: absolute;
-  inset: -8% -70%;
-  width: 240%;
-  height: 116%;
-  pointer-events: none;
-  visibility: hidden;
-}
-.phone-dock[data-metal] .phone-metal {
-  visibility: visible;
-}
-.case-front,
-.case-back {
+.case-front, .case-back {
   overflow: hidden;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  border-radius: 14.65% / 7.13%;
-  background-color: #0a0b0e;
-  background-size: 100% 100%;
+  border-radius: 3.2% / 1.56%;
+  background-color: #11152b;
 }
 .case-front {
-  transform: translateZ(var(--screen-z, 0px));
-  background-image: url("img/studio-front.webp");
+  transform: translateZ(var(--screen-z, 1px));
+  background: linear-gradient(155deg,#b3e8e5,#43697b 29%,#323759 73%,#9f87d8);
 }
 .case-back {
-  transform: rotateY(180deg) translateZ(var(--screen-z, 0px));
-  background-image: url("img/studio-back.webp");
+  transform: rotateY(180deg) translateZ(var(--screen-z, 1px));
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 9% 12%,#21575f,transparent 58%), radial-gradient(ellipse at 100% 80%,#372c63,transparent 68%), #0b1022;
+  box-shadow: inset 0 0 0 1px #b5c6e04d;
 }
-:is(.phone-dock, .product-iphone)[data-metal] .case-front {
-  background: none;
-  overflow: visible;
-}
-.phone-dock[data-metal] .case-back {
-  display: none;
-}
+.case-back img { display: block; width: 77%; height: auto; }
 .case-edge {
   position: absolute;
   inset: 0;
@@ -2977,14 +2921,11 @@ html:not(.enhanced) .light-next {
     #aebac94d
   );
 }
-.phone-dock[data-metal] .case-edge {
-  display: none;
-}
 .feature-screen {
   position: absolute;
-  inset: 1.64% 3.2% 2%;
+  inset: 1.8% 3.5%;
   overflow: hidden;
-  border-radius: 12.5% / 5.85%;
+  border-radius: 1.5% / .72%;
   background: #0b0d22;
 }
 .feature-screen .phone-page {
@@ -3013,40 +2954,6 @@ html:not(.enhanced) .light-next {
 .feature-screen .phone-page.is-shown {
   visibility: visible;
   z-index: 2;
-}
-:is(.phone-dock, .product-iphone)[data-metal] .case-front::before {
-  content: "";
-  position: absolute;
-  z-index: 3;
-  pointer-events: none;
-  inset: 1.64% 3.2% 2%;
-  border-radius: 12.5% / 5.85%;
-  background: linear-gradient(
-      113deg,
-      transparent 12%,
-      #e8f0ff2b 32%,
-      transparent 54%
-    )
-    var(--glass-position, 50%) 0 / 220% 100%;
-  opacity: var(--glass-light, 0.1);
-}
-.case-front::after {
-  content: "";
-  position: absolute;
-  z-index: 3;
-  top: 2.83%;
-  left: 37.5%;
-  width: 25%;
-  height: 2.85%;
-  border-radius: 50px;
-  background:
-    radial-gradient(
-      circle at 86% 43%,
-      #303b4a 0 0.9%,
-      #090d15 4.5%,
-      transparent 9%
-    ),
-    #050609;
 }
 .tour-caption {
   position: absolute;
@@ -3200,25 +3107,6 @@ html.enhanced:not(.motion) .phone-next {
   cursor: pointer;
 }
 
-/* The opening glass is photographed head on. Its rim shares the same camera. */
-.opening-product { position: relative; }
-.opening-body { position: absolute; inset: 0; }
-.product-iphone.opening-product { aspect-ratio: 72 / 148; }
-.opening-product canvas {
-  position: absolute;
-  left: -9%;
-  top: -9%;
-  width: 118%;
-  height: 118%;
-  pointer-events: none;
-}
-.opening-front {
-  position: absolute;
-  inset: 0;
-  transform-origin: center;
-  backface-visibility: hidden;
-}
-.opening-product[data-metal] .device-photo { visibility: hidden; }
 .finish-copy { position: relative; z-index: 4; }
 @media (max-width: 760px) and (max-height: 650px) and (orientation: portrait) {
   .scene.finish, .motion .scene.finish { padding-block: calc(var(--mast-height) + 10px) 42px; }
@@ -3227,30 +3115,8 @@ html.enhanced:not(.motion) .phone-next {
   .phone-dock { width: clamp(100px, 21svh, 136px); }
 }
 
-.opening-product[data-metal] {
-  touch-action: pan-y pinch-zoom;
-  user-select: none;
-  -webkit-user-select: none;
-  cursor: grab;
-  border-radius: 6%;
-}
-.opening-product[data-dragging] { cursor: grabbing; }
-.opening-front { pointer-events: none; }
-.device-hint {
-  position: absolute;
-  left: 2%;
-  top: calc(100% + 13px);
-  color: #a4b9bf;
-  font: 480 11px/1.3 var(--sans);
-  letter-spacing: .015em;
-  pointer-events: none;
-}
-@media (hover: hover) {
-  .hero-device:not(:hover):not(:focus-within) .device-hint { opacity: 0; }
-}
 @media (max-width: 760px) and (orientation: portrait) {
   .scene, .motion .scene { padding-block: calc(var(--mast-height) + clamp(13px, 2.4svh, 24px)) 55px; }
-  .device-hint { top: calc(100% + 11px); }
   .ask-layout { gap: clamp(13px, 2.8svh, 26px); }
   .catalogue { margin-top: clamp(19px, 3.5svh, 33px); }
   .remote-heading { gap: 8px; }
@@ -3301,7 +3167,6 @@ html.enhanced:not(.motion) .phone-next {
   .hero-copy h1 .hero-servers { font-size: clamp(15px,2.1svw,20px); margin-top: 8px; }
   .hero-copy > p { font-size: 13px; margin-top: 5px; }
   .hero-device { width: min(100%, 89svh); justify-self: center; }
-  .device-hint { top: calc(100% + 6px); }
   .ask-layout { width: calc(100% - 2*var(--gutter)); display: grid; grid-template-columns: minmax(0,.86fr) minmax(0,1.14fr); grid-template-rows: 1fr auto 1fr; gap: 8px 13px; }
   .ask-display { display: contents; }
   .ask-intro { grid-area: 1/1; text-align: left; align-self: end; }
@@ -3340,7 +3205,7 @@ html.enhanced:not(.motion) .phone-next {
   .finish h2 { font-size: clamp(40px,7vw,62px); }
   .finish-copy > p { font-size: 15px; margin-top: 6px; }
   .finish .store { margin-top: 9px; }
-  .finish .store img { width: 119px; }
+  .finish .store img { width: 122px; }
   .phone-dock { width: min(29svh,146px); }
   .tour-caption { top: calc(100% + var(--caption-rise,0px) + 9px); }
 }
@@ -3769,6 +3634,8 @@ html.enhanced:not(.motion) .phone-next {
   .next-titles { gap: 11px; }
   .next-titles figcaption { margin-top: 4px; font-size: 12px; }
 }
+
+.tour-caption .clip-note { display: block; margin-top: 3px; color: #b7b2c2; font-size: 10px; }
 /* Shared by the tour and the reading pages. */
 .site-mast {
   color: #f3f3f5;
@@ -4054,28 +3921,12 @@ html.enhanced:not(.motion) .phone-next {
               <h1 id="welcome-title" tabindex="-1"><span class="hero-display">Your new <em>player.</em></span> <span class="hero-servers">For Plex, Jellyfin, Emby and NAS.</span></h1>
               <p>On iPhone, iPad and Mac.</p>
             </div>
-            <figure class="hero-device" data-scene-subject aria-label="Portage on iPad and iPhone">
-              <div class="product-ipad opening-product">
-                <div class="opening-body">
-                  <canvas aria-hidden="true"></canvas>
-                  <div class="opening-front">
-                    <img class="device-photo" src="img/ipad-base.webp" width="1500" height="1149" alt="" fetchpriority="high">
-                    <img class="tablet-film" src="img/film/interstellar-still.webp" width="1200" height="800" alt="Interstellar playing on iPad" fetchpriority="high">
-                  </div>
-                </div>
+            <figure class="hero-device" data-scene-subject aria-label="Full-screen playback and Portage Home">
+              <img class="product-ipad" src="img/playback-opening.webp" width="1478" height="680" alt="Violet Meridian playing in Portage" fetchpriority="high">
+              <div class="product-iphone">
+                <img src="img/home-library.webp" width="680" height="1478" alt="Portage Home with Continue Watching and Ask" fetchpriority="high">
+                <i class="opening-glint" aria-hidden="true"></i>
               </div>
-              <div class="product-iphone opening-product">
-                <div class="opening-body">
-                  <canvas aria-hidden="true"></canvas>
-                  <div class="opening-front case-front">
-                    <i class="opening-glint" aria-hidden="true"></i>
-                    <div class="feature-screen">
-                      <img class="phone-page is-shown" src="img/native-home.webp" width="680" height="1478" alt="Portage Home on iPhone with Continue Watching and Ask" fetchpriority="high">
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <figcaption class="device-hint" hidden>Drag to turn</figcaption>
             </figure>
           </div>
         </section>
@@ -4103,48 +3954,48 @@ html.enhanced:not(.motion) .phone-next {
                   <div class="poster-wall" aria-hidden="true"></div>
                   <ul id="results">
                     <li
-                      data-library-title="Perfect Days"
-                      data-film-still-src="img/film/perfect-days-still.webp"
+                      data-library-title="The Ferry Home"
+                      data-film-still-src="img/demo/the-ferry-home-still.webp"
                       data-compact
                     >
                       <img
                         class="film-poster"
-                        src="img/film/perfect-days-poster.webp"
+                        src="img/demo/the-ferry-home-poster.webp"
                         width="284"
                         height="426"
                         alt=""
                         decoding="async"
                         loading="lazy"
                       />
-                      <span class="tile-title">Perfect Days</span
+                      <span class="tile-title">The Ferry Home</span
                       ><div class="pick-caption">
-                        <small class="source"></small><strong>Perfect Days</strong
+                        <small class="source"></small><strong>The Ferry Home</strong
                         ><small class="reason"></small>
                       </div>
                     </li>
                     <li
-                      data-fallback-pick="center" data-top-pick data-library-title="Arrival"
-                      data-film-still-src="img/film/arrival-still.webp"
+                      data-fallback-pick="center" data-top-pick data-library-title="Night Relay"
+                      data-film-still-src="img/demo/night-relay-still.webp"
                       data-compact
                     >
                       <img
                         class="film-poster"
-                        src="img/film/arrival-poster.webp"
+                        src="img/demo/night-relay-poster.webp"
                         width="284"
                         height="426"
                         alt=""
                         decoding="async"
                       />
-                      <span class="tile-title">Arrival</span
+                      <span class="tile-title">Night Relay</span
                       ><div class="pick-caption">
-                        <small class="source">Jellyfin</small><strong>Arrival</strong
-                        ><small class="reason">First contact, told as a mystery.</small>
+                        <small class="source">Jellyfin</small><strong>Night Relay</strong
+                        ><small class="reason">An astronomer listens for a signal in the desert.</small>
                       </div>
                     </li>
                     <li data-library-title="Severance" data-compact>
                       <img
                         class="film-poster"
-                        src="img/film/severance-poster.webp"
+                        src="img/demo/severance-card.webp"
                         width="284"
                         height="426"
                         alt=""
@@ -4159,12 +4010,12 @@ html.enhanced:not(.motion) .phone-next {
                     </li>
                     <li
                       data-library-title="The Prestige"
-                      data-film-still-src="img/film/the-prestige-still.webp"
+
                       data-compact
                     >
                       <img
                         class="film-poster"
-                        src="img/film/the-prestige-poster.webp"
+                        src="img/demo/the-prestige-card.webp"
                         width="284"
                         height="426"
                         alt=""
@@ -4178,28 +4029,28 @@ html.enhanced:not(.motion) .phone-next {
                       </div>
                     </li>
                     <li
-                      data-library-title="Past Lives"
-                      data-film-still-src="img/film/past-lives-still.webp"
+                      data-library-title="Paper Windows"
+                      data-film-still-src="img/demo/paper-windows-still.webp"
                     >
                       <img
                         class="film-poster"
-                        src="img/film/past-lives-poster.webp"
+                        src="img/demo/paper-windows-poster.webp"
                         width="284"
                         height="426"
                         alt=""
                         decoding="async"
                         loading="lazy"
                       />
-                      <span class="tile-title">Past Lives</span
+                      <span class="tile-title">Paper Windows</span
                       ><div class="pick-caption">
-                        <small class="source"></small><strong>Past Lives</strong
+                        <small class="source"></small><strong>Paper Windows</strong
                         ><small class="reason"></small>
                       </div>
                     </li>
                     <li data-library-title="Moon" data-compact>
                       <img
                         class="film-poster"
-                        src="img/film/moon-poster.webp"
+                        src="img/demo/moon-card.webp"
                         width="284"
                         height="426"
                         alt=""
@@ -4213,12 +4064,12 @@ html.enhanced:not(.motion) .phone-next {
                     </li>
                     <li
                       data-library-title="Zodiac"
-                      data-film-still-src="img/film/zodiac-still.webp"
+
                       data-compact
                     >
                       <img
                         class="film-poster"
-                        src="img/film/zodiac-poster.webp"
+                        src="img/demo/zodiac-card.webp"
                         width="284"
                         height="426"
                         alt=""
@@ -4234,7 +4085,7 @@ html.enhanced:not(.motion) .phone-next {
                     <li data-library-title="Dune">
                       <img
                         class="film-poster"
-                        src="img/film/dune-poster.webp"
+                        src="img/demo/dune-card.webp"
                         width="284"
                         height="426"
                         alt=""
@@ -4247,67 +4098,67 @@ html.enhanced:not(.motion) .phone-next {
                       </div>
                     </li>
                     <li
-                      data-fallback-pick="left" data-library-title="Alien"
-                      data-film-still-src="img/film/alien-still.webp"
+                      data-fallback-pick="left" data-library-title="Violet Meridian"
+                      data-film-still-src="img/demo/violet-meridian-still.webp"
                       data-compact
                     >
                       <img
                         class="film-poster"
-                        src="img/film/alien-poster.webp"
+                        src="img/demo/violet-meridian-poster.webp"
                         width="284"
                         height="426"
                         alt=""
                         decoding="async"
                       />
-                      <span class="tile-title">Alien</span
+                      <span class="tile-title">Violet Meridian</span
                       ><div class="pick-caption">
-                        <small class="source">Emby</small><strong>Alien</strong
-                        ><small class="reason">A distress call in deep space.</small>
+                        <small class="source">Emby</small><strong>Violet Meridian</strong
+                        ><small class="reason">A weather probe follows a storm around a planet.</small>
                       </div>
                     </li>
                     <li
-                      data-library-title="The Grand Budapest Hotel"
-                      data-film-still-src="img/film/the-grand-budapest-hotel-still.webp"
+                      data-library-title="The Hat Exchange"
+                      data-film-still-src="img/demo/the-hat-exchange-still.webp"
                     >
                       <img
                         class="film-poster"
-                        src="img/film/the-grand-budapest-hotel-poster.webp"
+                        src="img/demo/the-hat-exchange-poster.webp"
                         width="284"
                         height="426"
                         alt=""
                         decoding="async"
                         loading="lazy"
                       />
-                      <span class="tile-title">The Grand Budapest Hotel</span
+                      <span class="tile-title">The Hat Exchange</span
                       ><div class="pick-caption">
-                        <small class="source"></small><strong>The Grand Budapest Hotel</strong
+                        <small class="source"></small><strong>The Hat Exchange</strong
                         ><small class="reason"></small>
                       </div>
                     </li>
                     <li
-                      data-library-title="Knives Out"
-                      data-film-still-src="img/film/knives-out-still.webp"
+                      data-library-title="The Brass Key"
+                      data-film-still-src="img/demo/the-brass-key-still.webp"
                       data-compact
                     >
                       <img
                         class="film-poster"
-                        src="img/film/knives-out-poster.webp"
+                        src="img/demo/the-brass-key-poster.webp"
                         width="284"
                         height="426"
                         alt=""
                         decoding="async"
                         loading="lazy"
                       />
-                      <span class="tile-title">Knives Out</span
+                      <span class="tile-title">The Brass Key</span
                       ><div class="pick-caption">
-                        <small class="source"></small><strong>Knives Out</strong
+                        <small class="source"></small><strong>The Brass Key</strong
                         ><small class="reason"></small>
                       </div>
                     </li>
                     <li data-library-title="Andor">
                       <img
                         class="film-poster"
-                        src="img/film/andor-poster.webp"
+                        src="img/demo/andor-card.webp"
                         width="284"
                         height="426"
                         alt=""
@@ -4322,12 +4173,12 @@ html.enhanced:not(.motion) .phone-next {
                     </li>
                     <li
                       data-library-title="Palm Springs"
-                      data-film-still-src="img/film/palm-springs-still.webp"
+
                       data-compact
                     >
                       <img
                         class="film-poster"
-                        src="img/film/palm-springs-poster.webp"
+                        src="img/demo/palm-springs-card.webp"
                         width="284"
                         height="426"
                         alt=""
@@ -4343,7 +4194,7 @@ html.enhanced:not(.motion) .phone-next {
                     <li data-library-title="The Martian" data-compact>
                       <img
                         class="film-poster"
-                        src="img/film/the-martian-poster.webp"
+                        src="img/demo/the-martian-card.webp"
                         width="284"
                         height="426"
                         alt=""
@@ -4359,7 +4210,7 @@ html.enhanced:not(.motion) .phone-next {
                     <li data-library-title="Before Sunrise">
                       <img
                         class="film-poster"
-                        src="img/film/before-sunrise-poster.webp"
+                        src="img/demo/before-sunrise-card.webp"
                         width="284"
                         height="426"
                         alt=""
@@ -4374,11 +4225,11 @@ html.enhanced:not(.motion) .phone-next {
                     </li>
                     <li
                       data-library-title="Parks and Recreation"
-                      data-film-still-src="img/film/parks-and-recreation-still.webp"
+
                     >
                       <img
                         class="film-poster"
-                        src="img/film/parks-and-recreation-poster.webp"
+                        src="img/demo/parks-and-recreation-card.webp"
                         width="284"
                         height="426"
                         alt=""
@@ -4392,28 +4243,28 @@ html.enhanced:not(.motion) .phone-next {
                       </div>
                     </li>
                     <li
-                      data-fallback-pick="right" data-library-title="Interstellar"
-                      data-film-still-src="img/film/interstellar-still.webp"
+                      data-fallback-pick="right" data-library-title="Rings of Saturn"
+                      data-film-still-src="img/demo/rings-of-saturn-still.webp"
                       data-compact
                     >
                       <img
                         class="film-poster"
-                        src="img/film/interstellar-poster.webp"
+                        src="img/demo/rings-of-saturn-poster.webp"
                         width="284"
                         height="426"
                         alt=""
                         decoding="async"
                       />
-                      <span class="tile-title">Interstellar</span
+                      <span class="tile-title">Rings of Saturn</span
                       ><div class="pick-caption">
-                        <small class="source">NAS</small><strong>Interstellar</strong
-                        ><small class="reason">A long trip beyond Earth.</small>
+                        <small class="source">NAS</small><strong>Rings of Saturn</strong
+                        ><small class="reason">Drift through the rings of a distant planet.</small>
                       </div>
                     </li>
                     <li data-library-title="Jurassic Park">
                       <img
                         class="film-poster"
-                        src="img/film/jurassic-park-poster.webp"
+                        src="img/demo/jurassic-park-card.webp"
                         width="284"
                         height="426"
                         alt=""
@@ -4428,11 +4279,11 @@ html.enhanced:not(.motion) .phone-next {
                     </li>
                     <li
                       data-library-title="The Office"
-                      data-film-still-src="img/film/the-office-still.webp"
+
                     >
                       <img
                         class="film-poster"
-                        src="img/film/the-office-poster.webp"
+                        src="img/demo/the-office-card.webp"
                         width="284"
                         height="426"
                         alt=""
@@ -4447,11 +4298,11 @@ html.enhanced:not(.motion) .phone-next {
                     </li>
                     <li
                       data-library-title="Brooklyn Nine-Nine"
-                      data-film-still-src="img/film/brooklyn-nine-nine-still.webp"
+
                     >
                       <img
                         class="film-poster"
-                        src="img/film/brooklyn-nine-nine-poster.webp"
+                        src="img/demo/brooklyn-nine-nine-card.webp"
                         width="284"
                         height="426"
                         alt=""
@@ -4465,28 +4316,28 @@ html.enhanced:not(.motion) .phone-next {
                       </div>
                     </li>
                     <li
-                      data-library-title="Lost in Translation"
-                      data-film-still-src="img/film/lost-in-translation-still.webp"
+                      data-library-title="After the Rain"
+                      data-film-still-src="img/demo/after-the-rain-still.webp"
                     >
                       <img
                         class="film-poster"
-                        src="img/film/lost-in-translation-poster.webp"
+                        src="img/demo/after-the-rain-poster.webp"
                         width="284"
                         height="426"
                         alt=""
                         decoding="async"
                         loading="lazy"
                       />
-                      <span class="tile-title">Lost in Translation</span
+                      <span class="tile-title">After the Rain</span
                       ><div class="pick-caption">
-                        <small class="source"></small><strong>Lost in Translation</strong
+                        <small class="source"></small><strong>After the Rain</strong
                         ><small class="reason"></small>
                       </div>
                     </li>
                     <li data-library-title="Blade Runner 2049">
                       <img
                         class="film-poster"
-                        src="img/film/blade-runner-2049-poster.webp"
+                        src="img/demo/blade-runner-2049-card.webp"
                         width="284"
                         height="426"
                         alt=""
@@ -4525,9 +4376,9 @@ html.enhanced:not(.motion) .phone-next {
                     <div class="remote-shelf">
                       <strong>Home</strong>
                       <div class="remote-posters">
-                        <img src="img/film/severance-poster.webp" width="284" height="426" alt="" decoding="async" />
-                        <img src="img/film/before-sunrise-poster.webp" width="284" height="426" alt="" decoding="async" />
-                        <div class="remote-pick"><span class="remote-takeoff" aria-hidden="true"></span><img class="remote-cover" src="img/film/arrival-poster.webp" width="284" height="426" alt="Arrival" decoding="async" /></div>
+                        <img src="img/demo/severance-card.webp" width="284" height="426" alt="" decoding="async" />
+                        <img src="img/demo/before-sunrise-card.webp" width="284" height="426" alt="" decoding="async" />
+                        <div class="remote-pick"><span class="remote-takeoff" aria-hidden="true"></span><img class="remote-cover" src="img/demo/night-relay-poster.webp" width="284" height="426" alt="Night Relay" decoding="async" /></div>
                       </div>
                     </div>
                   </div>
@@ -4539,16 +4390,16 @@ html.enhanced:not(.motion) .phone-next {
                   <div class="remote-shot">
                     <span class="remote-location" aria-hidden="true"></span>
                     <img
-                      src="img/film/arrival-still.webp"
+                      src="img/demo/night-relay-still.webp"
                       width="1280"
                       height="720"
-                      alt="Still from Arrival"
+                      alt="Still from Night Relay"
                       data-film-still
                       decoding="async"
                     />
                   </div>
                   <div class="playing-caption" data-stage-copy>
-                    <strong data-title>Arrival</strong>
+                    <strong data-title>Night Relay</strong>
                     <div class="playing-time">
                       <div class="meter" data-room-progress></div>
                       <time data-time>18:24</time>
@@ -4589,15 +4440,15 @@ html.enhanced:not(.motion) .phone-next {
                   <div class="receiver-pair" aria-hidden="true">
                     <div class="receiver receiver-stockholm">
                       <div class="receiver-focus">
-                        <img class="receiver-set" src="img/watch-in-sync.webp" width="1536" height="1024" alt="">
+                        <img class="receiver-set" src="img/watch-connected.webp" width="1536" height="1024" alt="">
                         <div class="receiver-glass">                  <ul class="tv-chat" data-room-chat aria-hidden="true">
                     <li data-sender="alex"><b>Alex</b> <span>I love those hats.</span></li>
                     <li data-sender="sam"><b>Sam</b> <span>I want one.</span></li>
                   </ul>
                   <span class="watch-reaction" aria-hidden="true"><i></i><small>Sam</small></span>
                   <div class="tv-suggestion" aria-hidden="true">
-                    <img src="img/film/knives-out-poster.webp" width="284" height="426" alt="">
-                    <div><small data-suggest-event>Alex voted</small><b>Knives Out</b><span>2019 · for after this film</span>
+                    <img src="img/demo/the-brass-key-poster.webp" width="284" height="426" alt="">
+                    <div><small data-suggest-event>Alex voted</small><b>The Brass Key</b><span>For after this film</span>
                       <div class="tv-votes"><i>S</i><i data-second-voter>A</i><strong data-vote-count>2 votes</strong></div>
                     </div>
                   </div>
@@ -4607,7 +4458,7 @@ html.enhanced:not(.motion) .phone-next {
                     </div>
                     <div class="receiver receiver-london">
                       <div class="receiver-focus">
-                        <img class="receiver-set" src="img/watch-in-sync.webp" width="1536" height="1024" alt="">
+                        <img class="receiver-set" src="img/watch-connected.webp" width="1536" height="1024" alt="">
                         <div class="receiver-glass"></div>
                       </div>
                       <span class="receiver-label"><b>London</b>Sam’s laptop</span>
@@ -4617,22 +4468,22 @@ html.enhanced:not(.motion) .phone-next {
                     <div class="living-room your-room">
                       <svg class="room-view" viewBox="0 0 768 1024" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
                         <image href="img/watch-invitation.webp" width="1536" height="1024"/>
-                        <image class="room-playback" href="img/watch-in-sync.webp" width="1536" height="1024"/>
+                        <image class="room-playback" href="img/watch-connected.webp" width="1536" height="1024"/>
                       </svg><span class="room-name"><b>Stockholm</b>Alex’s TV</span><span class="room-line"></span></div>
                     <div class="living-room sams-room">
                       <svg class="room-view" viewBox="768 0 768 1024" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
                         <image href="img/watch-invitation.webp" width="1536" height="1024"/>
-                        <image class="room-playback" href="img/watch-in-sync.webp" width="1536" height="1024"/>
+                        <image class="room-playback" href="img/watch-connected.webp" width="1536" height="1024"/>
                       </svg><span class="room-name"><b>London</b>Sam’s laptop</span><span class="room-line"></span></div>
                   </div>
                   <div class="room-invite" aria-hidden="true">
-                    <img src="img/film/the-grand-budapest-hotel-poster.webp" width="284" height="426" alt="">
-                    <div><small><img src="img/glyph.png" width="14" height="14" alt="">Portage</small><b>Watch Together</b><span>The Grand Budapest Hotel</span></div>
+                    <img src="img/demo/the-hat-exchange-poster.webp" width="284" height="426" alt="">
+                    <div><small><img src="img/glyph.png" width="14" height="14" alt="">Portage</small><b>Watch Together</b><span>The Hat Exchange</span></div>
                   </div>
                 </div>
                 <figcaption class="watch-caption">
                   <div class="watch-endpoints"><span><i></i>Alex’s TV <small>Stockholm</small></span><span><i></i>Sam’s laptop <small>London</small></span></div>
-                  <div class="watch-now"><strong data-title>The Grand Budapest Hotel</strong><span class="sync-label"><i class="signal"></i><span data-sync-status role="status">In sync</span></span><time data-time>25:42</time></div>
+                  <div class="watch-now"><strong data-title>The Hat Exchange</strong><span class="sync-label"><i class="signal"></i><span data-sync-status role="status">In sync</span></span><time data-time>25:42</time></div>
                   <div class="meter" data-room-progress></div>
                 </figcaption>
               </figure>
@@ -4644,7 +4495,7 @@ html.enhanced:not(.motion) .phone-next {
                     <i class="cast-heart"></i>
                     <div class="cast-compose"><div class="cast-draft"><span>Message</span><i></i></div></div>
                   </div>
-                  <div class="next-ballot"><img src="img/film/knives-out-poster.webp" width="284" height="426" alt=""><div><b>Knives Out</b><small>Sam suggested it for after this film</small></div><strong data-vote-action>Vote · 2</strong></div>
+                  <div class="next-ballot"><img src="img/demo/the-brass-key-poster.webp" width="284" height="426" alt=""><div><b>The Brass Key</b><small>Sam suggested it for after this film</small></div><strong data-vote-action>Vote · 2</strong></div>
                 </div>
               </div>
               <div class="next-shelf" aria-hidden="true">
@@ -4652,16 +4503,16 @@ html.enhanced:not(.motion) .phone-next {
                 <h3>Suggest what's next</h3>
                 <p>Everyone in the room has these</p>
                 <div class="next-titles">
-                  <figure><img src="img/film/palm-springs-poster.webp" width="284" height="426" alt=""><figcaption>Palm Springs <small>2020</small></figcaption></figure>
-                  <figure class="next-pick"><img src="img/film/knives-out-poster.webp" width="284" height="426" alt=""><figcaption>Knives Out <small>2019</small></figcaption></figure>
-                  <figure><img src="img/film/past-lives-poster.webp" width="284" height="426" alt=""><figcaption>Past Lives <small>2023</small></figcaption></figure>
+                  <figure><img src="img/demo/palm-springs-card.webp" width="284" height="426" alt=""><figcaption>Palm Springs <small>2020</small></figcaption></figure>
+                  <figure class="next-pick"><img src="img/demo/the-brass-key-poster.webp" width="284" height="426" alt=""><figcaption>The Brass Key <small>2026</small></figcaption></figure>
+                  <figure><img src="img/demo/paper-windows-poster.webp" width="284" height="426" alt=""><figcaption>Paper Windows <small>2026</small></figcaption></figure>
                 </div>
               </div>
               <div class="watch-packet" aria-hidden="true" hidden><b></b> <span></span></div>
             </div>
             <div class="sr">
-              <p>Alex sends an invite from Stockholm. Sam joins from London. The Grand Budapest Hotel plays in sync on Alex’s TV and Sam’s laptop.</p>
-              <p>Both see their chat and reactions over the film. Sam suggests Knives Out from the films they both have. Alex votes for it.</p>
+              <p>Alex sends an invite from Stockholm. Sam joins from London. The Hat Exchange plays in sync on Alex’s TV and Sam’s laptop.</p>
+              <p>Both see their chat and reactions over the film. Sam suggests The Brass Key from the films they both have. Alex votes for it.</p>
             </div>
           </div>
         </section>
@@ -4675,10 +4526,10 @@ html.enhanced:not(.motion) .phone-next {
             </div>
             <figure class="format-cinema" data-scene-subject>
               <div class="format-picture">
-                <img src="img/film/alien-still.webp" alt="Ripley inside her space suit in Alien." width="1193" height="800" loading="lazy" decoding="async">
+                <img src="img/demo/violet-meridian-still.webp" alt="A gold weather probe above a violet storm." width="1193" height="800" loading="lazy" decoding="async">
               </div>
               <figcaption class="format-audio">
-                <span class="format-film">Alien <small>1979</small></span>
+                <span class="format-film">Violet Meridian <small>Demo film</small></span>
                 <ul class="channel-meter" aria-label="Activity on the six surround channels">
                   <li data-channel="left"><abbr title="Front left">L</abbr><i></i></li>
                   <li data-channel="centre"><abbr title="Centre">C</abbr><i></i></li>
@@ -4727,23 +4578,22 @@ html.enhanced:not(.motion) .phone-next {
             <div class="phone-dock" data-scene-subject>
               <i class="phone-shadow" aria-hidden="true"></i>
               <div class="phone-demo">
-                <canvas class="phone-metal" aria-hidden="true"></canvas>
                 <div class="phone-orbit">
                   <div class="case-front"><div class="feature-screen">
                       <img class="phone-still" alt="" hidden>
-                      <video class="phone-page is-shown" data-phone-feature="ask" data-src="img/phone-ask.mp4?v=2" poster="img/phone-ask-home.webp" muted playsinline preload="none" aria-label="Opening Ask from Home, asking for something set in space and seeing three library picks"></video>
+                      <video class="phone-page is-shown" data-phone-feature="ask" data-src="img/ask-library.mp4" poster="img/ask-opening.webp" muted playsinline preload="none" aria-label="Opening Ask from Home, asking for something set in space and seeing three library picks"></video>
                       <video class="phone-page landscape-page" data-phone-feature="player" data-src="img/phone-player.mp4" poster="img/phone-player.webp" muted playsinline preload="none" aria-label="Rings of Saturn playing in landscape, followed by Portage’s Cast menu"></video>
-                      <video class="phone-page" data-phone-feature="together" data-src="img/phone-together.mp4" poster="img/native-cast-you-both.webp" muted playsinline preload="none" aria-label="Alex sends a message and Sam replies in Portage"></video>
+                      <video class="phone-page" data-phone-feature="together" data-src="img/watch-chat.mp4" poster="img/watch-chat.webp" muted playsinline preload="none" aria-label="Alex sends a message and Sam replies in Portage"></video>
                       <img class="phone-page" data-phone-feature="remote" src="img/native-remote.webp" width="680" height="1478" alt="Portage Remote access with Tailscale and WireGuard connections" loading="lazy">
-                      <img class="phone-page" data-phone-feature="home" src="img/phone-home-last-ask.webp" width="680" height="1478" alt="Home showing Your last Ask, Something set in space, and the same three picks" loading="lazy">
+                      <img class="phone-page" data-phone-feature="home" src="img/home-last-ask.webp" width="680" height="1478" alt="Home showing Your last Ask, Something set in space, and the same three picks" loading="lazy">
                   </div></div>
-                  <div class="case-back" aria-hidden="true"></div>
+                  <div class="case-back" aria-hidden="true"><img src="img/wordmark.png" width="1000" height="383" alt=""></div>
                   <div class="case-edge" aria-hidden="true"></div>
                 </div>
                 <span class="phone-grip" aria-hidden="true"></span>
               </div>
-              <div class="tour-caption"><span data-tour-feature>Ask from Home</span><small>Flick to spin</small><button class="phone-next" type="button">Next view</button></div>
-              <span class="sr" id="rotation-help">Drag to turn the iPhone. Flick to spin it and touch it to catch it. Use the arrow keys to turn it or Home to face forward.</span>
+              <div class="tour-caption"><span data-tour-feature>Ask from Home</span><small>Flick to spin</small><button class="phone-next" type="button">Next view</button><span class="clip-note">Sequences shortened</span></div>
+              <span class="sr" id="rotation-help">Drag or use the arrow keys to turn the demo card. Press Home to face forward.</span>
             </div>
           </div>
         </section>
@@ -4758,526 +4608,11 @@ html.enhanced:not(.motion) .phone-next {
   </div>
 </main>
 <script>
-// The handset is built in millimetres. Its glass and the HTML screen share a camera.
-const phoneSize = { width: 72, height: 148, screenZ: 4.28, eye: 490 };
+const cardSize = { width: 72, screenZ: .72, eye: 490 };
+const cardFront = [0, 0, 0, 1];
 
-const tabletSize = { width: 240, height: 184, screenZ: 2.92 };
-
-function buildPhoneMesh(model) {
-  const vertices = [];
-  const indices = [];
-  // sRGB, metallic, roughness and an optional surface treatment.
-  const metal = [0.61, 0.63, 0.65, 0.94, 0.27, 1];
-  const polished = [0.65, 0.67, 0.71, 0.96, 0.17, 0];
-  const graphite = [0.29, 0.3, 0.32, 0.46, 0.54, 2];
-  const island = [0.22, 0.23, 0.25, 0.58, 0.36, 5];
-  const glass = [0.036, 0.041, 0.054, 0.12, 0.2, 6];
-  const gasket = [0.078, 0.081, 0.093, 0.14, 0.58, 0];
-  const antenna = [0.29, 0.29, 0.3, 0.16, 0.71, 0];
-  const barrel = [0.28, 0.29, 0.33, 0.9, 0.22, 0];
-  const optic = [0.035, 0.045, 0.067, 0.32, 0.12, 3];
-  const flash = [0.85, 0.8, 0.69, 0.15, 0.35, 4];
-  const sensor = [0.052, 0.046, 0.063, 0.3, 0.32, 0];
-  const dark = [0.019, 0.023, 0.031, 0.02, 0.87, 0];
-  const faces = {
-    front: [
-      [1, 0, 0],
-      [0, 1, 0],
-      [0, 0, 1],
-    ],
-    rear: [
-      [-1, 0, 0],
-      [0, 1, 0],
-      [0, 0, -1],
-    ],
-    right: [
-      [0, 0, -1],
-      [0, 1, 0],
-      [1, 0, 0],
-    ],
-    left: [
-      [0, 0, 1],
-      [0, 1, 0],
-      [-1, 0, 0],
-    ],
-    bottom: [
-      [1, 0, 0],
-      [0, 0, 1],
-      [0, -1, 0],
-    ],
-  };
-
-  // Flat sections join circular arcs with a continuous normal. Bevels use the
-  // same perimeter at several depths so a studio strip can travel around an edge.
-  function solid(
-    center,
-    face,
-    width,
-    height,
-    radius,
-    depth,
-    bevel,
-    side,
-    top = side,
-  ) {
-    const [u, v, n] = faces[face];
-    const contour = [];
-    const round =
-      Math.abs(width - 2 * radius) < 0.001 && Math.abs(height - width) < 0.001;
-    const steps = radius < 1 ? 6 : radius < 3 ? 10 : 24;
-    for (let corner = 0; corner < 4; corner++) {
-      const cx = (corner < 2 ? 1 : -1) * (width / 2 - radius);
-      const cy =
-        (corner === 1 || corner === 2 ? 1 : -1) * (height / 2 - radius);
-      for (let k = 0; k <= steps; k++) {
-        if (round && k === steps) continue;
-        const a = ((-1 + corner + k / steps) * Math.PI) / 2;
-        contour.push([cx, cy, Math.cos(a), Math.sin(a)]);
-      }
-    }
-    function vertex(x, y, z, nx, ny, nz, material) {
-      const index = vertices.length / 14;
-      vertices.push(
-        center[0] + x * u[0] + y * v[0] + z * n[0],
-        center[1] + x * u[1] + y * v[1] + z * n[1],
-        center[2] + x * u[2] + y * v[2] + z * n[2],
-        nx * u[0] + ny * v[0] + nz * n[0],
-        nx * u[1] + ny * v[1] + nz * n[1],
-        nx * u[2] + ny * v[2] + nz * n[2],
-        x / width + 0.5,
-        y / height + 0.5,
-        ...material,
-      );
-      return index;
-    }
-    function ring(inset, z, horizontal, vertical, material) {
-      return contour.map(([cx, cy, dx, dy]) =>
-        vertex(
-          cx + dx * (radius - inset),
-          cy + dy * (radius - inset),
-          z,
-          dx * horizontal,
-          dy * horizontal,
-          vertical,
-          material,
-        ),
-      );
-    }
-    function join(first, second) {
-      for (let i = 0; i < first.length; i++) {
-        const next = (i + 1) % first.length;
-        indices.push(
-          first[i],
-          first[next],
-          second[i],
-          second[i],
-          first[next],
-          second[next],
-        );
-      }
-    }
-    const edge = Math.min(bevel, depth * 0.48, radius * 0.8);
-    const subdivisions = radius < 3 ? 3 : 7;
-    let last;
-    for (const upper of [false, true]) {
-      for (let k = 0; k <= subdivisions; k++) {
-        const a = ((k / subdivisions - (upper ? 0 : 1)) * Math.PI) / 2;
-        const r = ring(
-          edge * (1 - Math.cos(a)),
-          (upper ? depth - edge : edge) + edge * Math.sin(a),
-          Math.cos(a),
-          Math.sin(a),
-          side,
-        );
-        if (last) join(last, r);
-        last = r;
-      }
-    }
-    for (const upper of [false, true]) {
-      const z = upper ? depth : 0,
-        normal = upper ? 1 : -1;
-      const edgeRing = ring(edge, z, 0, normal, top);
-      const middle = vertex(0, 0, z, 0, 0, normal, top);
-      for (let i = 0; i < edgeRing.length; i++) {
-        const next = (i + 1) % edgeRing.length;
-        indices.push(
-          middle,
-          edgeRing[upper ? i : next],
-          edgeRing[upper ? next : i],
-        );
-      }
-    }
-  }
-  function disc(x, y, z, face, radius, depth, bevel, material, cap = material) {
-    solid(
-      [x, y, z],
-      face,
-      radius * 2,
-      radius * 2,
-      radius,
-      depth,
-      bevel,
-      material,
-      cap,
-    );
-  }
-
-  function mesh() {
-    return { vertices: new Float32Array(vertices), indices: new Uint16Array(indices) };
-  }
-  if (model === "tablet") {
-    const { width, height } = tabletSize;
-    solid([0, 0, -2.72], "front", width, height, 7.9, 5.44, .68, metal);
-    solid([0, 0, 2.56], "front", width - .42, height - .42, 7.7, .27, .12, polished);
-    solid([0, 0, 2.75], "front", width - 1.1, height - 1.1, 7.45, .16, .07, gasket, glass);
-    solid([0, 0, -2.68], "rear", width - .6, height - .6, 7.6, .12, .05, metal, graphite);
-    const cameraX = width / 2 - 12.5, cameraY = height / 2 - 12.5;
-    solid([cameraX, cameraY, -2.7], "rear", 16.3, 16.3, 4.4, 1.18, .42, gasket, island);
-    disc(cameraX, cameraY, -3.84, "rear", 5.36, 1.35, .37, barrel);
-    disc(cameraX, cameraY, -5.13, "rear", 4.99, .22, .1, polished);
-    disc(cameraX, cameraY, -5.33, "rear", 4.66, .09, .04, gasket, optic);
-    disc(cameraX - 6, cameraY - 6.05, -3.85, "rear", .57, .08, .03, dark);
-    disc(0, height / 2 - 4.65, 2.91, "front", .72, .03, .012, gasket, sensor);
-    // The short edges carry the speakers and USB-C. Three contact pins sit on the back.
-    for (const side of ["left", "right"]) {
-      const x = (side === "left" ? -1 : 1) * (width / 2 + .01);
-      for (const group of [-49, 49]) {
-        for (let hole = -3; hole <= 3; hole++) disc(x, group + hole * 2.6, 0, side, .67, .045, .016, dark);
-      }
-    }
-    solid([-width / 2 - .03, 0, 0], "left", 2.22, 8.6, 1, .05, .02, gasket, dark);
-    for (const y of [-3.6, 0, 3.6]) disc(-width / 2 + 11, y, -2.8, "rear", 1.02, .05, .018, gasket, polished);
-    for (const y of [57, 69]) solid([width / 2 - .03, y, 0], "right", 2.1, 8.6, .85, .55, .24, metal);
-    return mesh();
-  }
-  solid([0, 0, -3.75], "front", 72, 148, 10.55, 7.5, 1.14, metal);
-  solid([0, 0, 3.52], "front", 71.47, 147.47, 10.36, 0.34, 0.15, polished);
-  solid([0, 0, -3.52], "rear", 71.46, 147.46, 10.36, 0.34, 0.15, polished);
-  solid([0, 0, 3.7], "front", 71.1, 147.1, 10.28, 0.54, 0.25, glass);
-  solid([0, 0, -3.69], "rear", 71.15, 147.15, 10.28, 0.47, 0.21, graphite);
-  solid([14.5, 49.6, -4.08], "rear", 35.9, 40.3, 8, 1.95, 0.91, island);
-  for (const [x, y] of [
-    [21.7, 59.6],
-    [21.7, 39.9],
-    [5.3, 49.5],
-  ]) {
-    disc(x, y, -5.9, "rear", 7.85, 0.5, 0.23, gasket);
-    disc(x, y, -6.33, "rear", 7.6, 1.35, 0.43, barrel);
-    disc(x, y, -7.6, "rear", 7.13, 0.29, 0.13, polished);
-    disc(x, y, -7.85, "rear", 6.72, 0.25, 0.11, gasket, optic);
-  }
-  disc(4.65, 63.5, -5.97, "rear", 2.55, 0.24, 0.1, polished);
-  disc(4.65, 63.5, -6.16, "rear", 2.24, 0.15, 0.05, flash);
-  disc(5.08, 37.0, -5.99, "rear", 2.12, 0.17, 0.07, gasket, sensor);
-  disc(0.53, 40.4, -6.0, "rear", 0.54, 0.12, 0.035, dark);
-  // Button well and machined cap are separate pieces with different roughness.
-  for (const [side, y, length] of [
-    ["left", 41.1, 5.3],
-    ["left", 26.9, 10.0],
-    ["left", 13.4, 10.0],
-    ["right", 22, 15.5],
-  ]) {
-    const sign = side === "right" ? 1 : -1;
-    solid(
-      [sign * 35.96, y, 0],
-      side,
-      2.66,
-      length + 0.63,
-      1.22,
-      0.2,
-      0.06,
-      gasket,
-    );
-    solid([sign * 36.1, y, 0], side, 2.21, length, 1.0, 0.57, 0.26, metal);
-  }
-  for (const side of ["left", "right"]) {
-    const x = side === "left" ? -36.012 : 36.012;
-    for (const y of [-50.3, 50.3])
-      solid([x, y, 0], side, 5.75, 0.91, 0.22, 0.035, 0.012, antenna);
-  }
-  solid([0, -74.015, 0], "bottom", 9.1, 2.77, 1.34, 0.07, 0.026, barrel);
-  solid([0, -74.075, 0], "bottom", 8.48, 2.28, 1.12, 0.06, 0.02, dark);
-  solid([0, -74.13, -0.04], "bottom", 6.0, 0.53, 0.23, 0.035, 0.014, graphite);
-  for (const sign of [-1, 1]) {
-    disc(sign * 7.4, -74.02, 0, "bottom", 0.52, 0.06, 0.02, barrel, dark);
-    for (let i = 0; i < 5; i++)
-      disc(
-        sign * (11.2 + i * 2.15),
-        -74.02,
-        0,
-        "bottom",
-        0.62,
-        0.05,
-        0.018,
-        dark,
-      );
-  }
-  return mesh();
-}
-
-// An analytic studio environment gives the curved steel, glass and lens collars
-// angle-dependent reflections without a network texture or a scene library.
-function makePhoneRenderer(canvas, invalidate, model = "handset") {
-  const gl = canvas.getContext("webgl", {
-    alpha: true,
-    antialias: true,
-    depth: true,
-    premultipliedAlpha: true,
-    powerPreference: "low-power",
-  });
-  if (!gl) return null;
-  const vertexSource = `
-    attribute vec3 aPosition, aNormal, aColor, aFinish;
-    attribute vec2 aUv;
-    uniform mat3 uRotation;
-    uniform vec2 uScale, uOffset;
-    uniform float uEye;
-    varying vec3 vNormal,vPoint,vColor,vFinish;
-    varying vec2 vUv,vLocal;
-    void main(){
-      vPoint=uRotation*aPosition;
-      vNormal=uRotation*aNormal;
-      vColor=aColor;vFinish=aFinish;vUv=aUv;vLocal=aPosition.xy;
-      float w=1.0-vPoint.z/uEye;
-      gl_Position=vec4(vPoint.xy*uScale+uOffset*w,-vPoint.z*.005,w);
-    }`;
-  const gradients = gl.getExtension("OES_standard_derivatives");
-  const fragmentSource = `${gradients ? "#extension GL_OES_standard_derivatives : enable\n#define PHONE_GRADIENTS 1" : ""}
-    ${model === "tablet" ? "#define TABLET_BODY" : ""}
-    precision highp float;
-    varying vec3 vNormal,vPoint,vColor,vFinish;
-    varying vec2 vUv,vLocal;
-    uniform float uEye;
-    uniform sampler2D uFinishMap;
-    uniform float uPhoto;
-    float strip(vec3 r,vec3 direction,vec2 size,float feather) {
-      vec3 n=normalize(direction);
-      vec3 right=normalize(cross(vec3(0.,1.,0.),n));
-      vec3 up=cross(n,right);
-      float facing=dot(r,n);
-      vec2 d=abs(vec2(dot(r,right),dot(r,up))/max(.08,facing))-size;
-      return smoothstep(.04,.24,facing)*(1.-smoothstep(-feather,feather,max(d.x,d.y)));
-    }
-    vec3 studio(vec3 r,vec3 point,float rough){
-      float f=.035+rough*.40;
-      vec3 light=mix(vec3(.11,.13,.17),vec3(.55,.57,.62),r.y*.5+.5);
-      light+=vec3(2.8,3.0,3.2)*strip(r,vec3(-132.,45.,109.)-point,vec2(.17,.93),f);
-      light+=vec3(1.9,1.82,1.76)*strip(r,vec3(143.,28.,81.)-point,vec2(.24,1.1),f);
-      light+=vec3(1.65,1.80,2.00)*strip(r,vec3(13.,128.,74.)-point,vec2(1.45,.16),f);
-      light+=vec3(.70,.82,.98)*strip(r,vec3(-81.,-57.,-122.)-point,vec2(.34,.74),f);
-      light+=vec3(.49,.53,.60)*strip(r,vec3(-43.,75.,157.)-point,vec2(.41,.62),.24+rough*.32);
-      return light;
-    }
-    float roundedBox(vec2 p,vec2 halfSize,float radius){
-      vec2 q=abs(p)-halfSize+radius;
-      return length(max(q,0.))+min(max(q.x,q.y),0.)-radius;
-    }
-    void main(){
-      vec3 normal=normalize(vNormal);
-      vec3 view=normalize(vec3(0.,0.,uEye)-vPoint);
-      float nv=clamp(dot(normal,view),0.,1.);
-      float metal=vFinish.x,rough=vFinish.y,kind=vFinish.z;
-      float grainDetail=1.;
-      #ifdef PHONE_GRADIENTS
-        // Broaden a strip reflection when the normal turns within one pixel.
-        vec3 dx=dFdx(normal),dy=dFdy(normal);
-        float variance=min(.13, .8*(dot(dx,dx)+dot(dy,dy)));
-        rough=sqrt(rough*rough+variance);
-        vec2 grainsPerPixel=fwidth(vUv)*vec2(330.,670.);
-        grainDetail=1.-smoothstep(.45,1.25,max(grainsPerPixel.x,grainsPerPixel.y));
-      #endif
-      vec3 base=pow(vColor,vec3(2.2));
-      vec3 reflected=reflect(-view,normal);
-      float key=max(0.,dot(normal,normalize(vec3(-.64,.61,.70))));
-      float fill=max(0.,dot(normal,normalize(vec3(.85,.32,-.53))));
-      vec3 f0=mix(vec3(.045),base,metal);
-      vec3 fresnel=f0+(1.-f0)*pow(1.-nv,5.);
-      vec3 col=base*(1.-.84*metal)*(.48+.69*key+.29*fill);
-      col+=studio(reflected,vPoint,rough)*fresnel*(1.-rough*.36);
-      if(kind>.5 && kind<2.5){
-        float texture=fract(sin(dot(floor(vUv*vec2(330.,670.)),vec2(12.9898,78.233)))*43758.5453)-.5;
-        col*=1.+texture*grainDetail*(kind>1.5?.028:.015);
-      }
-      if(kind>.5 && kind<1.5){
-        // A narrow kick from the ribbon separates the brushed sidewall from the
-        // two mirror-cut shoulders as the case turns through the light.
-        float rim=strip(reflected,vec3(-95.,32.,-81.)-vPoint,vec2(.11,1.14),.12);
-        col+=vec3(.11,.18,.22)*rim*(.25+.75*(1.-nv));
-      }
-      vec2 paper=vec2(vUv.x,1.-vUv.y);
-      if(kind>1.5 && kind<2.5) {
-        vec3 satin=pow(texture2D(uFinishMap,vec2(.003+.493*paper.x,.003+.994*paper.y)).rgb,vec3(2.2));
-        float gradient=.80+.29*vUv.y-.08*vUv.x;
-        col=mix(col*gradient,satin*(.93+.26*key)+studio(reflected,vPoint,.66)*.025,uPhoto*.84);
-        #ifdef TABLET_BODY
-          vec2 stamp=vec2(vLocal.y,-vLocal.x)/34.+.5;
-          float edge=roundedBox(vLocal-vec2(107.5,79.5),vec2(8.15),4.4);
-        #else
-          vec2 stamp=vec2(-vLocal.x,1.4-vLocal.y)/16.2+.5;
-          float edge=roundedBox(vLocal-vec2(14.6,48.55),vec2(17.95,20.15),7.5);
-        #endif
-        if(min(stamp.x,stamp.y)>0. && max(stamp.x,stamp.y)<1.){
-          float ink=texture2D(uFinishMap,(vec2(384.,256.)+stamp*128.)/512.).r*uPhoto;
-          vec3 polished=col*.60+studio(reflected,vPoint,.22)*.024;
-          col=mix(col,polished,ink);
-        }
-        col*=1.-.38*exp(-max(edge,0.)*.49);
-      }
-      if(kind>2.5 && kind<3.5){
-        vec2 uv=(vUv-.5)*2.;
-        float radius=length(uv);
-        vec2 pupil=uv+vec2(normal.x,normal.y)*.12;
-        float aperture=length(pupil);
-        col=vec3(.010,.012,.022)+vec3(.007,.006,.010)*smoothstep(.38,.91,radius);
-        col*=.32+.68*smoothstep(.30,.59,aperture);
-        col+=vec3(.045,.043,.063)*(1.-smoothstep(.012,.037,abs(radius-.86)));
-        col+=vec3(.018,.025,.047)*(1.-smoothstep(.012,.034,abs(aperture-.55)));
-        vec2 coating=uv-vec2(-.28,.33)-vec2(normal.x,normal.y)*.24;
-        col+=vec3(.079,.050,.20)*exp(-17.*dot(coating*vec2(.85,1.6),coating*vec2(.85,1.6)));
-        vec2 glint=uv-vec2(.31,-.22)+vec2(normal.x,normal.y)*.30;
-        col+=vec3(.018,.070,.085)*exp(-24.*dot(glint,glint));
-        vec2 tile=vLocal.x<13.?vec2(256.,128.):vLocal.y>50.?vec2(256.,0.):vec2(384.,0.);
-        vec2 opticUv=clamp(paper+vec2(normal.x,-normal.y)*.039*max(0.,1.-radius),.006,.994);
-        vec3 element=pow(texture2D(uFinishMap,(tile+opticUv*128.)/512.).rgb,vec3(2.2));
-        col=mix(col,element*(.82+.27*key)+col*.13,uPhoto*.92);
-        vec3 curved=normalize(normal+vec3(uv*.18,0.));
-        col+=studio(reflect(-view,curved),vPoint,.16)*(.014+.12*pow(1.-nv,3.));
-      }
-      if(kind>3.5 && kind<4.5){
-        vec2 xy=vUv-.5;
-        col*=.82+.18*smoothstep(.01,.12,min(abs(xy.x),abs(xy.y)));
-        vec3 lamp=pow(texture2D(uFinishMap,(vec2(384.,128.)+paper*64.)/512.).rgb,vec3(2.2));
-        col=mix(col,lamp*(.87+.22*key),uPhoto*.83);
-      }
-      if(kind>4.5 && kind<5.5){
-        float d=min(length(vLocal-vec2(21.7,58.8)),min(length(vLocal-vec2(21.7,39.2)),length(vLocal-vec2(5.3,48.8))))-7.55;
-        col*=1.-.36*exp(-max(0.,d)*.82);
-      }
-      if(kind>5.5)col=mix(vec3(.002,.0028,.0034),col,.19+.70*pow(1.-nv,3.));
-      gl_FragColor=vec4(pow(max(col,vec3(0.)),vec3(1./2.2)),1.);
-    }`;
-  const program = gl.createProgram();
-  for (const [type, source] of [
-    [gl.VERTEX_SHADER, vertexSource],
-    [gl.FRAGMENT_SHADER, fragmentSource],
-  ]) {
-    const shader = gl.createShader(type);
-    gl.shaderSource(shader, source);
-    gl.compileShader(shader);
-    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-      gl.deleteShader(shader);
-      gl.deleteProgram(program);
-      return null;
-    }
-    gl.attachShader(program, shader);
-    gl.deleteShader(shader);
-  }
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    gl.deleteProgram(program);
-    return null;
-  }
-  gl.useProgram(program);
-  const mesh = buildPhoneMesh(model);
-  const buffer = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-  gl.bufferData(gl.ARRAY_BUFFER, mesh.vertices, gl.STATIC_DRAW);
-  for (const [name, size, offset] of [
-    ["aPosition", 3, 0],
-    ["aNormal", 3, 3],
-    ["aUv", 2, 6],
-    ["aColor", 3, 8],
-    ["aFinish", 3, 11],
-  ]) {
-    const loc = gl.getAttribLocation(program, name);
-    gl.enableVertexAttribArray(loc);
-    gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 14 * 4, offset * 4);
-  }
-  const elements = gl.createBuffer();
-  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, elements);
-  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, mesh.indices, gl.STATIC_DRAW);
-  const rotation = gl.getUniformLocation(program, "uRotation"),
-    scale = gl.getUniformLocation(program, "uScale"),
-    offset = gl.getUniformLocation(program, "uOffset");
-  gl.uniform1f(gl.getUniformLocation(program, "uEye"), phoneSize.eye);
-  const image = new Image();
-  const finishTexture = gl.createTexture();
-  const anisotropy =
-    gl.getExtension("EXT_texture_filter_anisotropic") ||
-    gl.getExtension("WEBKIT_EXT_texture_filter_anisotropic");
-  const sampleCount = gl.getParameter(gl.SAMPLES);
-  const maxSize = gl.getParameter(gl.MAX_RENDERBUFFER_SIZE);
-  gl.activeTexture(gl.TEXTURE0);
-  gl.bindTexture(gl.TEXTURE_2D, finishTexture);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-  gl.texImage2D(
-    gl.TEXTURE_2D,
-    0,
-    gl.RGBA,
-    1,
-    1,
-    0,
-    gl.RGBA,
-    gl.UNSIGNED_BYTE,
-    new Uint8Array([0, 0, 0, 255]),
-  );
-  gl.uniform1i(gl.getUniformLocation(program, "uFinishMap"), 0);
-  image.onload = () => {
-    if (gl.isContextLost()) return;
-    gl.bindTexture(gl.TEXTURE_2D, finishTexture);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
-    gl.generateMipmap(gl.TEXTURE_2D);
-    gl.texParameteri(
-      gl.TEXTURE_2D,
-      gl.TEXTURE_MIN_FILTER,
-      gl.LINEAR_MIPMAP_LINEAR,
-    );
-    if (anisotropy)
-      gl.texParameterf(
-        gl.TEXTURE_2D,
-        anisotropy.TEXTURE_MAX_ANISOTROPY_EXT,
-        Math.min(8, gl.getParameter(anisotropy.MAX_TEXTURE_MAX_ANISOTROPY_EXT)),
-      );
-    gl.uniform1f(gl.getUniformLocation(program, "uPhoto"), 1);
-    invalidate();
-  };
-  image.src = "data:image/webp;base64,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";
-  const triangleIndices = mesh.indices.length;
-  gl.enable(gl.DEPTH_TEST);
-  gl.enable(gl.CULL_FACE);
-  gl.clearColor(0, 0, 0, 0);
-  return {
-    resize(width, height, unit) {
-      // Resolve the silhouette above display resolution. Only the metal is
-      // supersampled. The separate HTML glass keeps native text legible.
-      const display = window.devicePixelRatio || 1;
-      const pixels = Math.min(
-        Math.max(1.8, display * (sampleCount >= 4 ? 1.35 : 1.65)),
-        3.5,
-        Math.sqrt((model === "handset" ? 3200000 : 1400000) / (width * height)),
-        maxSize / Math.max(width, height),
-      );
-      canvas.width = Math.max(1, Math.round(width * pixels));
-      canvas.height = Math.max(1, Math.round(height * pixels));
-      gl.viewport(0, 0, canvas.width, canvas.height);
-      gl.uniform2f(scale, (2 * unit) / width, (2 * unit) / height);
-    },
-    draw(matrix, x, y) {
-      gl.uniformMatrix3fv(rotation, false, matrix);
-      gl.uniform2f(offset, x, y);
-      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      gl.drawElements(gl.TRIANGLES, triangleIndices, gl.UNSIGNED_SHORT, 0);
-    },
-  };
-}
-
-const phoneFront = [0, 0, 0, 1];
-
-// Compose a screen-space turn with the current orientation. No axis has an end stop.
-function turnPhone(q, x, y, z) {
+// Compose a screen-space turn with the current orientation.
+function turnCard(q, x, y, z) {
   const angle = Math.hypot(x, y, z);
   if (!angle) return q;
   const scale = Math.sin(angle / 2) / angle,
@@ -5294,7 +4629,7 @@ function turnPhone(q, x, y, z) {
   ];
 }
 
-function alignPhone(q, goal, step) {
+function alignCard(q, goal, step) {
   const dot = q.reduce((sum, v, i) => sum + v * goal[i], 0);
   if (Math.abs(dot) > 0.999997 || step >= 1) return goal;
   const angle = Math.acos(Math.min(1, Math.abs(dot)));
@@ -5304,7 +4639,7 @@ function alignPhone(q, goal, step) {
   return q.map((v, i) => a * v + b * goal[i]);
 }
 
-function phoneMatrix([x, y, z, w]) {
+function cardMatrix([x, y, z, w]) {
   return new Float32Array([
     1 - 2 * (y * y + z * z),
     2 * (x * y + w * z),
@@ -5319,15 +4654,15 @@ function phoneMatrix([x, y, z, w]) {
 }
 
 // Reflect Y so the HTML glass and the millimetre mesh share a projection.
-function glassProjection(m, unit) {
+function cardProjection(m, unit) {
   const css = [m[0], -m[1], m[2], 0, -m[3], m[4], -m[5], 0,
     m[6], -m[7], m[8], 0, 0, 0, 0, 1];
-  return "perspective(" + phoneSize.eye * unit + "px) matrix3d(" + css.join(",") + ")";
+  return "perspective(" + cardSize.eye * unit + "px) matrix3d(" + css.join(",") + ")";
 }
 
 // The handsets share a resting orbit. Each axis has its own period, so the
 // reflection turns across the glass without tracing the same small circle.
-function phoneIdleMotion(t) {
+function cardIdleMotion(t) {
   return {
     x: .89 * Math.sin(.64 * t) + .31 * Math.sin(1.06 * t),
     y: -1.42 * Math.sin(.89 * t) - .50 * Math.sin(.36 * t),
@@ -5336,32 +4671,22 @@ function phoneIdleMotion(t) {
     roll: .011 * Math.sin(.53 * t),
   };
 }
-function lightPhoneGlass(plane, matrix) {
-  plane.style.setProperty("--glass-position", (52 + matrix[6] * 43).toFixed(2) + "%");
-  plane.style.setProperty("--glass-light", (.1 + .24 * (1 - Math.abs(matrix[8]))).toFixed(3));
-}
-
-function mountPhoneModel(dock) {
+function mountDemoCard(dock) {
   const handset = dock.querySelector(".phone-demo");
   const plane = handset.querySelector(".phone-orbit");
-  const canvas = handset.querySelector(".phone-metal");
   const finish = dock.closest("[data-panel]");
   const shadow = dock.querySelector(".phone-shadow");
   const motion = matchMedia("(prefers-reduced-motion: no-preference)");
-  let renderer,
-    tried = false,
-    inViewport = false,
+  let inViewport = false,
     frame = 0,
     last,
     phase = 0;
-  let width = 0,
-    height = 0,
-    unit = 0,
+  let unit = 0,
     geometryDirty = true;
   const grip = handset.querySelector(".phone-grip");
   let drag,
     target,
-    pose = phoneFront,
+    pose = cardFront,
     speed = [0, 0, 0],
     returnIn = 0;
   let px = 0,
@@ -5375,7 +4700,7 @@ function mountPhoneModel(dock) {
     keyed = false;
 
   function describe(q) {
-    const m = phoneMatrix(q);
+    const m = cardMatrix(q);
     const degrees = Math.round((Math.atan2(m[6], m[8]) * 180) / Math.PI);
     dock.setAttribute("aria-valuenow", degrees);
     dock.setAttribute(
@@ -5406,12 +4731,12 @@ function mountPhoneModel(dock) {
       last = undefined;
     }
   }
-  // A closed CSS rim keeps drag usable after GPU context loss or when WebGL is disabled.
-  function fallbackRim() {
+  // Join the two printed faces along the rounded perimeter.
+  function drawCardEdges() {
     const rim = handset.querySelector(".case-edge");
     if (!(unit > 0)) return;
-    const depth = phoneSize.screenZ * 2 * unit,
-      radius = 10.55 * unit;
+    const depth = cardSize.screenZ * 2 * unit,
+      radius = 2.3 * unit;
     const w = handset.clientWidth,
       h = handset.clientHeight;
     const vertices = [];
@@ -5457,22 +4782,12 @@ function mountPhoneModel(dock) {
       last = undefined;
       return;
     }
-    if (!tried) {
-      tried = true;
-      renderer = makePhoneRenderer(canvas, request);
-      // The photographic front and back also work when the browser has no GPU context.
-      dock.toggleAttribute("data-metal", Boolean(renderer));
-      geometryDirty = true;
-    }
     if (geometryDirty) {
-      width = canvas.clientWidth;
-      height = canvas.clientHeight;
-      unit = handset.clientWidth / phoneSize.width;
-      if (!width || !height || !unit) return;
+      unit = handset.clientWidth / cardSize.width;
+      if (!unit) return;
       const layoutWidth = finish.querySelector(".finish-layout").clientWidth;
-      span = innerWidth <= 760 ? layoutWidth : layoutWidth * 0.5;
-      if (renderer) renderer.resize(width, height, unit);
-      else fallbackRim();
+      span = innerWidth <= 760 ? layoutWidth : layoutWidth * .5;
+      drawCardEdges();
       geometryDirty = false;
     }
     const free = motion.matches;
@@ -5499,17 +4814,17 @@ function mountPhoneModel(dock) {
       } else if (spinning > 0) {
         const friction = Math.exp(-1.64 * dt);
         const travel = (1 - friction) / 1.64;
-        pose = turnPhone(pose, ...speed.map((v) => v * travel));
+        pose = turnCard(pose, ...speed.map((v) => v * travel));
         speed =
           spinning * friction < 0.2
             ? [0, 0, 0]
             : speed.map((v) => v * friction);
       } else if (returnIn > 0) {
         returnIn = Math.max(0, returnIn - dt);
-        if (!returnIn) target = phoneFront;
+        if (!returnIn) target = cardFront;
       }
       if (target) {
-        pose = alignPhone(pose, target, free ? 1 - Math.exp(-4.75 * dt) : 1);
+        pose = alignCard(pose, target, free ? 1 - Math.exp(-4.75 * dt) : 1);
         if (pose === target) {
           target = null;
           describe(pose);
@@ -5531,25 +4846,25 @@ function mountPhoneModel(dock) {
     wide += (wideGoal - wide) * (free ? 1 - Math.exp(-4.2 * dt) : 1);
     if (Math.abs(wideGoal - wide) < 0.0008) wide = wideGoal;
     if (free) phase += dt;
-    const idle = phoneIdleMotion(phase);
+    const idle = cardIdleMotion(phase);
     const dx = (px + idle.x * hover) * unit;
     const landscapeLift = innerWidth <= 760 ? wide * 7 * unit : 0;
     const dy = (py + idle.y * hover) * unit - landscapeLift;
-    const resting = turnPhone(phoneFront, idle.pitch * hover, idle.yaw * hover,
+    const resting = turnCard(cardFront, idle.pitch * hover, idle.yaw * hover,
       (wide * Math.PI) / 2 + idle.roll * hover);
     // Hand turns are in the visitor's coordinate system, including in landscape.
     const [rx, ry, rz, rw] = resting;
     const [x, y, z, w] = pose;
-    const m = phoneMatrix([
+    const m = cardMatrix([
       w * rx + x * rw + y * rz - z * ry,
       w * ry + y * rw + z * rx - x * rz,
       w * rz + z * rw + x * ry - y * rx,
       w * rw - x * rx - y * ry - z * rz,
     ]);
     const projectedWidth =
-      (Math.abs(m[0]) * 72 + Math.abs(m[3]) * 148 + Math.abs(m[6]) * 14) * unit;
+      (Math.abs(m[0]) * 72 + Math.abs(m[3]) * 148 + Math.abs(m[6]) * (cardSize.screenZ * 2)) * unit;
     const projectedHeight =
-      (Math.abs(m[1]) * 72 + Math.abs(m[4]) * 148 + Math.abs(m[7]) * 14) * unit;
+      (Math.abs(m[1]) * 72 + Math.abs(m[4]) * 148 + Math.abs(m[7]) * (cardSize.screenZ * 2)) * unit;
     const fit = Math.min(
       1,
       (span - 2 * Math.abs(dx) - 8) / Math.max(projectedWidth, 1),
@@ -5568,17 +4883,11 @@ function mountPhoneModel(dock) {
       "," +
       Math.max(0.13, projectedHeight / (unit * 148)).toFixed(4) +
       ")";
-    renderer?.draw(m, 0, 0);
-    plane.style.transform = glassProjection(m, unit);
+    plane.style.transform = cardProjection(m, unit);
     plane.style.setProperty(
       "--screen-z",
-      (phoneSize.screenZ * unit).toFixed(3) + "px",
+      (cardSize.screenZ * unit).toFixed(3) + "px",
     );
-    lightPhoneGlass(plane, m);
-    if (renderer)
-      plane.style.visibility =
-        m[8] > phoneSize.screenZ / phoneSize.eye ? "visible" : "hidden";
-    else plane.style.removeProperty("visibility");
     dock.style.setProperty(
       "--label-light",
       String(Math.max(0, Math.min(1, (m[8] - 0.42) * 2.2))),
@@ -5627,21 +4936,10 @@ function mountPhoneModel(dock) {
   });
   document.addEventListener("visibilitychange", viewChanged);
   motion.addEventListener("change", viewChanged);
-  canvas.addEventListener("webglcontextlost", (event) => {
-    event.preventDefault();
-    renderer = null;
-    geometryDirty = true;
-    dock.removeAttribute("data-metal");
-    request();
-  });
-  canvas.addEventListener("webglcontextrestored", () => {
-    tried = false;
-    request();
-  });
   dock.tabIndex = 0;
   dock.setAttribute("role", "slider");
   for (const [name, value] of Object.entries({
-    label: "Rotate iPhone",
+    label: "Turn the Portage demo card",
     describedby: "rotation-help",
     valuemin: "-180",
     valuemax: "180",
@@ -5686,7 +4984,7 @@ function mountPhoneModel(dock) {
       dx * k,
       (drag.v * dx - drag.u * dy) * k * 0.5,
     ];
-    pose = turnPhone(pose, ...turn);
+    pose = turnCard(pose, ...turn);
     const timestamp = event.timeStamp;
     drag.history.push({
       from: Math.max(drag.t, timestamp - 80),
@@ -5762,15 +5060,15 @@ function mountPhoneModel(dock) {
     stopSpin();
     keyed = true;
     target = turns[event.key]
-      ? turnPhone(previous, ...turns[event.key])
-      : phoneFront;
+      ? turnCard(previous, ...turns[event.key])
+      : cardFront;
     describe(target);
     request();
   });
   dock.addEventListener("blur", () => {
     if (keyed) {
       keyed = false;
-      target = phoneFront;
+      target = cardFront;
       request();
     }
   });
@@ -5785,183 +5083,12 @@ function mountPhoneModel(dock) {
       drag = null;
       delete dock.dataset.dragging;
       stopSpin();
-      pose = phoneFront;
+      pose = cardFront;
       wide = wideTarget = px = py = vx = vy = 0;
       describe(pose);
       request();
     },
   };
-}
-
-// The product shot and the draggable glass share the same camera. A sideways
-// gesture turns only the device it started on. The browser owns vertical pans.
-function mountOpeningDevices(panel) {
-  const hint = panel.querySelector(".device-hint");
-  const devices = [...panel.querySelectorAll(".opening-product")].map((host) => {
-    const tablet = host.classList.contains("product-ipad");
-    return { host, tablet, size: tablet ? tabletSize : phoneSize,
-      body: host.querySelector(".opening-body"), phase: tablet ? -1.1 : .24,
-      canvas: host.querySelector("canvas"), front: host.querySelector(".opening-front"),
-      yaw: 0, pitch: 0, velocity: 0, settleAt: 0, drag: null };
-  });
-  const motion = matchMedia("(prefers-reduced-motion: no-preference)");
-  let frame = 0, previous = 0, inView = false, dirty = true;
-  let aimX = 0, aimY = 0, x = 0, y = 0;
-  const wrap = (angle) => Math.atan2(Math.sin(angle), Math.cos(angle));
-  function visible() {
-    return panel.isConnected && inView && !document.hidden &&
-      (!document.documentElement.classList.contains("motion") || panel.hasAttribute("data-in-view"));
-  }
-  function queue() { if (!frame && visible()) frame = requestAnimationFrame(paint); }
-  function invalidate() { dirty = true; queue(); }
-  function describe(device) {
-    const degrees = Math.round(wrap(device.yaw) * 180 / Math.PI);
-    device.host.setAttribute("aria-valuenow", degrees);
-    device.host.setAttribute("aria-valuetext", Math.abs(degrees) < 9 ? "Front" :
-      Math.abs(degrees) > 160 ? "Back" : Math.abs(degrees) + " degrees " + (degrees < 0 ? "left" : "right"));
-  }
-  function paint(now) {
-    frame = 0;
-    if (!visible()) return;
-    const manipulating = devices.some((device) => device.drag || device.velocity || device.settleAt);
-    if (!dirty && !manipulating && motion.matches && now - previous < 32) { queue(); return; }
-    const dt = previous ? Math.min(.09, (now - previous) / 1000) : 0;
-    previous = now;
-    if (!devices.some((device) => device.drag)) {
-      x += (aimX - x) * (1 - Math.exp(-dt * 3));
-      y += (aimY - y) * (1 - Math.exp(-dt * 3));
-    }
-    for (const device of devices) {
-      const { host, tablet, size, canvas, front } = device;
-      if (!device.tried) {
-        device.tried = true;
-        device.renderer = makePhoneRenderer(canvas, invalidate, tablet ? "tablet" : "opening");
-      }
-      if (dirty || !device.unit) {
-        const width = host.clientWidth;
-        if (!width) continue;
-        device.unit = width / size.width;
-        device.renderer?.resize(canvas.clientWidth, canvas.clientHeight, device.unit);
-      }
-      // Move the glass and metal together. The stationary host owns the gesture
-      // and the travelling light's anchor. Holding a device pins its orbit.
-      if (motion.matches && !device.drag) device.phase += dt * (tablet ? .91 : 1.04);
-      const idle = phoneIdleMotion(device.phase);
-      const shift = motion.matches ? clamp(device.unit * .65, .67, 1.3) : 0;
-      const rotation = motion.matches ? (tablet ? 2.55 : 3.25) : 0;
-      device.body.style.transform = motion.matches
-        ? `translate3d(${(idle.x * shift).toFixed(2)}px,${((idle.y - 1) * shift).toFixed(2)}px,0)` : "";
-      if (!device.drag && motion.matches) {
-        const friction = Math.exp(-4.4 * dt);
-        device.yaw += device.velocity * (1 - friction) / 4.4;
-        device.velocity *= friction;
-        if (Math.abs(device.velocity) < .02) device.velocity = 0;
-        if (device.settleAt && now >= device.settleAt) {
-          device.yaw = wrap(device.yaw) * Math.exp(-3.8 * dt);
-          device.pitch *= Math.exp(-3.8 * dt);
-          if (Math.abs(device.yaw) + Math.abs(device.pitch) < .004) {
-            device.yaw = device.pitch = device.settleAt = 0;
-            describe(device);
-          }
-        }
-      }
-      const yaw = (tablet ? -.13 : -.16) + device.yaw + idle.yaw * rotation + (motion.matches ? x * .031 : 0);
-      const pitch = .025 + device.pitch + idle.pitch * rotation - (motion.matches ? y * .022 : 0);
-      const m = phoneMatrix(turnPhone(turnPhone(phoneFront, 0, yaw, 0), pitch, 0, idle.roll * rotation * .78));
-      front.style.transform = glassProjection(m, device.unit) + " translateZ(" + size.screenZ * device.unit + "px)";
-      if (!tablet) lightPhoneGlass(front, m);
-      if (!device.renderer) continue;
-      device.renderer.draw(m, 0, 0);
-      const rear = m[8] <= size.screenZ / phoneSize.eye;
-      if (front.hidden !== rear) front.hidden = rear;
-      if (!host.hasAttribute("data-metal")) {
-        host.setAttribute("data-metal", "");
-        host.tabIndex = 0;
-        host.setAttribute("role", "slider");
-        host.setAttribute("aria-label", tablet ? "Turn the iPad playing Interstellar" : "Turn the iPhone showing Portage Home");
-        host.setAttribute("aria-valuemin", "-180");
-        host.setAttribute("aria-valuemax", "180");
-        describe(device);
-        hint.hidden = false;
-      }
-    }
-    dirty = false;
-    if (motion.matches) queue();
-  }
-  for (const device of devices) {
-    const { host } = device;
-    host.addEventListener("pointerdown", (event) => {
-      if (!device.renderer || !event.isPrimary || event.button !== 0) return;
-      device.velocity = device.settleAt = 0;
-      device.drag = { id: event.pointerId, x: event.clientX, y: event.clientY,
-        lastX: event.clientX, lastTime: event.timeStamp, yaw: device.yaw, pitch: device.pitch, turning: false };
-      host.setPointerCapture(event.pointerId);
-    });
-    host.addEventListener("pointermove", (event) => {
-      const drag = device.drag;
-      if (drag?.id !== event.pointerId) return;
-      const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
-      if (!drag.turning) {
-        if (Math.abs(dx) < 5 || (event.pointerType === "touch" && Math.abs(dx) < Math.abs(dy) * 1.1)) return;
-        drag.turning = true;
-        host.dataset.dragging = "";
-        hint.hidden = true;
-      }
-      const scale = 4.2 / host.clientWidth;
-      device.yaw = drag.yaw + dx * scale;
-      device.pitch = clamp(drag.pitch - dy * scale * .55, -.45, .45);
-      const delta = event.timeStamp - drag.lastTime;
-      if (delta > 0) device.velocity = clamp((event.clientX - drag.lastX) * scale * 1000 / Math.max(delta, 8), -9, 9);
-      drag.lastX = event.clientX;
-      drag.lastTime = event.timeStamp;
-      queue();
-    });
-    function release(event) {
-      const drag = device.drag;
-      if (drag?.id !== event.pointerId) return;
-      const tap = !drag.turning && event.type === "pointerup";
-      if (tap || !motion.matches || event.type !== "pointerup" || event.timeStamp - drag.lastTime > 85) device.velocity = 0;
-      device.settleAt = motion.matches ? performance.now() + (tap ? 0 : 1850) : 0;
-      if (tap && !motion.matches) device.yaw = device.pitch = 0;
-      device.drag = null;
-      delete host.dataset.dragging;
-      describe(device); queue();
-    }
-    host.addEventListener("pointerup", release);
-    host.addEventListener("pointercancel", release);
-    host.addEventListener("lostpointercapture", release);
-    host.addEventListener("keydown", (event) => {
-      if (!["ArrowLeft","ArrowRight","Home"].includes(event.key)) return;
-      event.preventDefault();
-      event.stopPropagation();
-      device.velocity = device.settleAt = 0;
-      device.yaw = event.key === "Home" ? 0 : wrap(device.yaw + (event.key === "ArrowRight" ? 1 : -1) * Math.PI / 6);
-      device.pitch = 0;
-      hint.hidden = true; describe(device); queue();
-    });
-    device.canvas.addEventListener("webglcontextlost", (event) => {
-      event.preventDefault(); device.renderer = null;
-      device.drag = null; device.yaw = device.pitch = device.velocity = device.settleAt = 0;
-      delete host.dataset.dragging;
-      for (const attr of ["data-metal","tabindex","role","aria-label","aria-valuemin","aria-valuemax","aria-valuenow","aria-valuetext"]) host.removeAttribute(attr);
-      device.front.style.removeProperty("transform"); device.front.hidden = false;
-      hint.hidden = !devices.some((item) => item.renderer);
-    });
-    device.canvas.addEventListener("webglcontextrestored", () => { device.tried = false; invalidate(); });
-  }
-  panel.addEventListener("pointermove", (event) => {
-    if (event.pointerType !== "mouse" || !motion.matches || devices.some((d) => d.drag)) return;
-    aimX = 2 * event.clientX / innerWidth - 1;
-    aimY = 2 * event.clientY / innerHeight - 1;
-  }, { passive: true });
-  panel.addEventListener("pointerleave", () => { aimX = aimY = 0; });
-  new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; queue(); }).observe(panel);
-  const resize = new ResizeObserver(invalidate);
-  devices.forEach(({ host }) => resize.observe(host));
-  new MutationObserver(queue).observe(panel, { attributes: true, attributeFilter: ["data-in-view"] });
-  motion.addEventListener("change", invalidate);
-  window.addEventListener("pageshow", invalidate);
-  document.addEventListener("visibilitychange", queue);
 }
 
 const stage = document.querySelector(".stage");
@@ -6050,35 +5177,35 @@ posterWall.replaceChildren(...library.map(({ slot }) => slot));
 const groups = {
   space: [
     [
-      "Arrival",
-      "A first encounter that turns on a single word.",
+      "Night Relay",
+      "An astronomer listens for a signal in the desert.",
       "Jellyfin",
       6960,
     ],
     [
-      "Interstellar",
-      "A father follows a signal beyond our solar system.",
+      "Rings of Saturn",
+      "Drift through the rings of a distant planet.",
       "NAS",
       10140,
     ],
-    ["Alien", "One distress call. An unwelcome passenger.", "Emby", 7020],
+    ["Violet Meridian", "A weather probe follows a storm around a planet.", "Emby", 7020],
   ],
   quiet: [
     [
-      "Perfect Days",
-      "Tokyo, a cassette player and the same daily route.",
+      "The Ferry Home",
+      "One last crossing before the island wakes.",
       "Jellyfin",
       7440,
     ],
     [
-      "Past Lives",
-      "Childhood friends have one week in New York.",
+      "Paper Windows",
+      "An afternoon in a bookbinder’s workshop.",
       "Emby",
       6360,
     ],
     [
-      "Lost in Translation",
-      "Two insomniacs find each other in Tokyo.",
+      "After the Rain",
+      "The last tram rolls through a sleeping city.",
       "NAS",
       6120,
     ],
@@ -6118,11 +5245,11 @@ let featuredPosters = [];
 
 let selected = groups.space[0];
 const pictureFocus = {
-  Arrival: [0.34, 0.5],
-  Alien: [0.5, 0.08],
-  "Perfect Days": [0.5, 0.08],
+  "Night Relay": [0.50, 0.50],
+  "Violet Meridian": [0.50, 0.48],
+  "The Ferry Home": [0.48, 0.50],
 };
-let remoteFocus = pictureFocus.Arrival;
+let remoteFocus = pictureFocus["Night Relay"];
 let remoteSeconds = 1104;
 const watchStart = 1542;
 const watchDuration = 6000;
@@ -6678,7 +5805,7 @@ function measure(source, container) {
 
 const phoneDock = phone.closest(".phone-dock");
 const phoneCaption = phoneDock.querySelector("[data-tour-feature]");
-const phoneModel = mountPhoneModel(phoneDock);
+const demoCard = mountDemoCard(phoneDock);
 const phoneCuts = [
   { feature: "start", label: "Ask from Home", duration: 1900, page: "ask" },
   {
@@ -6686,7 +5813,7 @@ const phoneCuts = [
     label: "Ask your library",
     duration: 10500,
     offset: 1.9,
-    still: "img/native-ask.webp",
+    still: "img/ask-results.webp",
   },
   { feature: "player", label: "Landscape playback", duration: 6000 },
   {
@@ -6751,7 +5878,7 @@ function showPhone(time) {
     page.classList.toggle("is-shown", page === activePhonePage);
     page.setAttribute("aria-hidden", String(page !== activePhonePage));
   }
-  phoneModel.landscape(activePhonePage.classList.contains("landscape-page"));
+  demoCard.landscape(activePhonePage.classList.contains("landscape-page"));
   phoneFilm =
     activePhonePage instanceof HTMLVideoElement ? activePhonePage : null;
 }
@@ -8130,7 +7257,7 @@ function measureFlightStops(bounds) {
     playerExit: ribbon.compact ? spot(screen, .44, 1) : spot(screen, .998, .87),
     rows,
     dock: spot(box(finishIndex, phoneDock), .10, .72),
-    badge: { x: badge.x + badge.w / 2, y: badge.y + badge.h / 2, rx: badge.w / 2 + 6, ry: badge.h / 2 + 6, radius: badge.h * .155 + 6 },
+    badge: { x: badge.x + badge.w / 2, y: badge.y + badge.h / 2, rx: badge.w / 2 + badge.h * .46, ry: badge.h * .96, radius: badge.h * .62 },
   };
   flightStops = [marks.rim, marks.empty, marks.source, marks.sender, marks.tv, rows[0], marks.dock]
     .map((mark, i) => ({ x: chapterOffsets[i] + mark.x, y: mark.y }));
@@ -8517,11 +7644,11 @@ function markChapter(index) {
       resetLibrary();
       askExample = -1;
     }
-    if (panel.dataset.panel === "get") phoneModel.reset();
+    if (panel.dataset.panel === "get") demoCard.reset();
     elapsed.set(panel.dataset.panel, 0);
     showChapterTime(panel.dataset.panel, 0);
   } else if (!motion && panel.dataset.panel === "get") {
-    phoneModel.reset();
+    demoCard.reset();
     showPhone(0);
   }
   stage.dataset.active = panel.dataset.panel;
@@ -8766,8 +7893,7 @@ stage.addEventListener(
     const stop = index >= 0 ? chapterAnchor(index).getBoundingClientRect() : null;
     const atRest = stop && document.documentElement.classList.contains("motion") &&
       !stage.hasAttribute("data-crossing") && Math.abs(stop.top) < 3 && stop.height <= innerHeight + 3;
-    contact = { x: touch.clientX, y: touch.clientY, page: atRest ? index : null,
-      device: !!event.target.closest(".opening-product") };
+    contact = { x: touch.clientX, y: touch.clientY, page: atRest ? index : null };
   },
   { passive: true },
 );
@@ -8780,7 +7906,7 @@ stage.addEventListener(
     const touch = event.changedTouches[0];
     const dx = touch.clientX - start.x, dy = touch.clientY - start.y;
     if (Math.abs(dx) > 72 && Math.abs(dx) > 2.4 * Math.abs(dy)) {
-      if (!start.device) stepChapter(dx < 0 ? 1 : -1);
+      stepChapter(dx < 0 ? 1 : -1);
       return;
     }
     // Let the browser pan during the gesture. A deliberate short swipe from a
@@ -8806,7 +7932,7 @@ for (const type of ["pointermove", "pointerdown"]) {
     type,
     (event) => {
       if (!event.isPrimary || !preference.matches || !ribbon) return;
-      if (event.target.closest(".opening-product,.phone-dock,button,a,summary,nav")) {
+      if (event.target.closest(".phone-dock,button,a,summary,nav")) {
         ribbonPointer = undefined;
         return;
       }
@@ -8890,7 +8016,6 @@ window.addEventListener("pagehide", () => {
 });
 document.fonts?.ready.then(invalidateGeometry);
 changeMode();
-mountOpeningDevices(panels[0]);
 </script>
 </body>
 </html>
