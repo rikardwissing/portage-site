@@ -1672,26 +1672,47 @@ h2 em {
   }
 }
 
-/* Two unframed captures show the player and library at their native proportions. */
+/* The opening devices share a baseline and a narrow overlap at the iPad's bezel. */
 .hero-device {
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, .255fr);
-  align-items: center;
-  gap: clamp(6px, .75vw, 14px);
+  grid-template-columns: minmax(0, 76fr) minmax(0, 6fr) minmax(0, 18fr);
+  align-items: end;
   justify-self: end;
   width: min(100%, 875px);
   min-width: 0;
 }
-.product-ipad, .product-iphone img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: clamp(3px, .65vw, 12px);
-  box-shadow: 0 0 0 1px #bdd7ff26, 0 14px 36px #02050b66;
+.hero-device::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-inline: 1%;
+  bottom: -5px;
+  height: clamp(6px, 0.85vw, 12px);
+  background:
+    radial-gradient(ellipse 44% 42% at 42% 45%, #04080dcc, transparent),
+    radial-gradient(ellipse 13% 38% at 88% 52%, #03070dc9, transparent);
+  filter: blur(2px);
+  pointer-events: none;
 }
-.product-iphone { position: relative; min-width: 0; }
+.product-ipad,
+.product-iphone {
+  grid-row: 1;
+  width: 100%;
+  min-width: 0;
+}
+.product-ipad {
+  position: relative;
+  grid-column: 1 / 3;
+  aspect-ratio: 1500 / 1149;
+}
+.product-iphone {
+  z-index: 1;
+  grid-column: 2 / 4;
+  height: auto;
+  filter: drop-shadow(-2px 2px 4px #04081063);
+}
 @media (min-width: 761px) and (max-width: 1050px) and (orientation: portrait) {
   .hero-device {
     justify-self: center;
@@ -1703,6 +1724,22 @@ h2 em {
     justify-self: center;
     width: min(100%, 536px, 70svh);
   }
+}
+.device-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.tablet-film {
+  position: absolute;
+  inset: 5.13% 4.133%;
+  width: 91.734%;
+  height: 89.74%;
+  object-fit: cover;
+  object-position: 50% 43%;
+  border-radius: 2% / 2.7%;
 }
 .remote::before,
 .together::before {
@@ -1990,7 +2027,7 @@ html:not(.enhanced) .light-next {
   letter-spacing: 0.02em;
 }
 .motion .poster-wall .library-slot .film-poster {
-  opacity: calc(0.7 - 0.47 * var(--ask-focus, 0));
+  opacity: calc(.84 - .56 * var(--ask-focus, 0));
 }
 .motion .poster-wall .library-slot[data-found] {
   box-shadow: inset 0 0 0 1px
@@ -2044,9 +2081,6 @@ html:not(.enhanced) .light-next {
   bottom: 7%;
 }
 @media (max-width: 760px) {
-  .library-slot[data-library-slot="Blade Runner 2049"] {
-    display: none;
-  }
   .chapter-rail a {
     width: 24px;
   }
@@ -2853,25 +2887,41 @@ html:not(.enhanced) .light-next {
 .phone-orbit {
   transform-style: preserve-3d;
 }
-.case-front, .case-back {
+.phone-metal {
+  position: absolute;
+  inset: -8% -70%;
+  width: 240%;
+  height: 116%;
+  pointer-events: none;
+  visibility: hidden;
+}
+.phone-dock[data-metal] .phone-metal {
+  visibility: visible;
+}
+.case-front,
+.case-back {
   overflow: hidden;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  border-radius: 3.2% / 1.56%;
-  background-color: #11152b;
+  border-radius: 14.65% / 7.13%;
+  background-color: #0a0b0e;
+  background-size: 100% 100%;
 }
 .case-front {
-  transform: translateZ(var(--screen-z, 1px));
-  background: linear-gradient(155deg,#b3e8e5,#43697b 29%,#323759 73%,#9f87d8);
+  transform: translateZ(var(--screen-z, 0px));
+  background-image: url("img/studio-front.webp");
 }
 .case-back {
-  transform: rotateY(180deg) translateZ(var(--screen-z, 1px));
-  display: grid;
-  place-items: center;
-  background: radial-gradient(ellipse at 9% 12%,#21575f,transparent 58%), radial-gradient(ellipse at 100% 80%,#372c63,transparent 68%), #0b1022;
-  box-shadow: inset 0 0 0 1px #b5c6e04d;
+  transform: rotateY(180deg) translateZ(var(--screen-z, 0px));
+  background-image: url("img/studio-back.webp");
 }
-.case-back img { display: block; width: 77%; height: auto; }
+:is(.phone-dock, .product-iphone)[data-metal] .case-front {
+  background: none;
+  overflow: visible;
+}
+.phone-dock[data-metal] .case-back {
+  display: none;
+}
 .case-edge {
   position: absolute;
   inset: 0;
@@ -2888,11 +2938,14 @@ html:not(.enhanced) .light-next {
     #aebac94d
   );
 }
+.phone-dock[data-metal] .case-edge {
+  display: none;
+}
 .feature-screen {
   position: absolute;
-  inset: 1.8% 3.5%;
+  inset: 1.64% 3.2% 2%;
   overflow: hidden;
-  border-radius: 1.5% / .72%;
+  border-radius: 12.5% / 5.85%;
   background: #0b0d22;
 }
 .feature-screen .phone-page {
@@ -2921,6 +2974,40 @@ html:not(.enhanced) .light-next {
 .feature-screen .phone-page.is-shown {
   visibility: visible;
   z-index: 2;
+}
+:is(.phone-dock, .product-iphone)[data-metal] .case-front::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  inset: 1.64% 3.2% 2%;
+  border-radius: 12.5% / 5.85%;
+  background: linear-gradient(
+      113deg,
+      transparent 12%,
+      #e8f0ff2b 32%,
+      transparent 54%
+    )
+    var(--glass-position, 50%) 0 / 220% 100%;
+  opacity: var(--glass-light, 0.1);
+}
+.case-front::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: 2.83%;
+  left: 37.5%;
+  width: 25%;
+  height: 2.85%;
+  border-radius: 50px;
+  background:
+    radial-gradient(
+      circle at 86% 43%,
+      #303b4a 0 0.9%,
+      #090d15 4.5%,
+      transparent 9%
+    ),
+    #050609;
 }
 .tour-caption {
   position: absolute;
@@ -3074,6 +3161,25 @@ html.enhanced:not(.motion) .phone-next {
   cursor: pointer;
 }
 
+/* The opening glass is photographed head on. Its rim shares the same camera. */
+.opening-product { position: relative; }
+.opening-body { position: absolute; inset: 0; }
+.product-iphone.opening-product { aspect-ratio: 72 / 148; }
+.opening-product canvas {
+  position: absolute;
+  left: -9%;
+  top: -9%;
+  width: 118%;
+  height: 118%;
+  pointer-events: none;
+}
+.opening-front {
+  position: absolute;
+  inset: 0;
+  transform-origin: center;
+  backface-visibility: hidden;
+}
+.opening-product[data-metal] .device-photo { visibility: hidden; }
 .finish-copy { position: relative; z-index: 4; }
 @media (max-width: 760px) and (max-height: 650px) and (orientation: portrait) {
   .scene.finish, .motion .scene.finish { padding-block: calc(var(--mast-height) + 10px) 42px; }
@@ -3082,8 +3188,30 @@ html.enhanced:not(.motion) .phone-next {
   .phone-dock { width: clamp(100px, 21svh, 136px); }
 }
 
+.opening-product[data-metal] {
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  border-radius: 6%;
+}
+.opening-product[data-dragging] { cursor: grabbing; }
+.opening-front { pointer-events: none; }
+.device-hint {
+  position: absolute;
+  left: 2%;
+  top: calc(100% + 13px);
+  color: #a4b9bf;
+  font: 480 11px/1.3 var(--sans);
+  letter-spacing: .015em;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .hero-device:not(:hover):not(:focus-within) .device-hint { opacity: 0; }
+}
 @media (max-width: 760px) and (orientation: portrait) {
   .scene, .motion .scene { padding-block: calc(var(--mast-height) + clamp(13px, 2.4svh, 24px)) 55px; }
+  .device-hint { top: calc(100% + 11px); }
   .ask-layout { gap: clamp(13px, 2.8svh, 26px); }
   .catalogue { margin-top: clamp(19px, 3.5svh, 33px); }
   .remote-heading { gap: 8px; }
@@ -3134,6 +3262,7 @@ html.enhanced:not(.motion) .phone-next {
   .hero-copy h1 .hero-servers { font-size: clamp(15px,2.1svw,20px); margin-top: 8px; }
   .hero-copy > p { font-size: 13px; margin-top: 5px; }
   .hero-device { width: min(100%, 89svh); justify-self: center; }
+  .device-hint { top: calc(100% + 6px); }
   .ask-layout { width: calc(100% - 2*var(--gutter)); display: grid; grid-template-columns: minmax(0,.86fr) minmax(0,1.14fr); grid-template-rows: 1fr auto 1fr; gap: 8px 13px; }
   .ask-display { display: contents; }
   .ask-intro { grid-area: 1/1; text-align: left; align-self: end; }
@@ -3274,7 +3403,7 @@ html.enhanced:not(.motion) .phone-next {
     text-wrap: balance;
   }
   .motion .ask .library-slot:not([data-found]) .film-poster {
-    opacity: calc(.7 - .58 * var(--ask-focus, 0));
+    opacity: calc(.84 - .62 * var(--ask-focus, 0));
   }
   html.enhanced:not(.motion) .ask .library-slot .film-poster { opacity: .14; }
   .motion .ask .ask-sequence { margin-top: clamp(20px, 3.6svh, 34px); }
@@ -3289,6 +3418,11 @@ html.enhanced:not(.motion) .phone-next {
   .ask #results [data-top-pick] strong { margin-top: 4px; font-size: 23px; }
   .ask #results [data-top-pick] .reason { margin-top: 4px; font-size: 14px; line-height: 1.3; }
   html .ask .ask-sequence { margin: 6px 0 0; }
+}
+@media (max-width: 760px), (orientation: landscape) and (max-height: 510px) and (max-width: 1024px) {
+  .poster-wall { grid-template-columns: repeat(16, minmax(0, 1fr)); }
+  .library-slot { grid-column: span 2; }
+  .library-slot:is(:first-child, :nth-child(16)) { grid-column: 2 / span 2; }
 }
 @media (orientation: portrait) and (max-width: 760px) and (max-height: 625px) {
   .scene.ask, .motion .scene.ask { padding-block: calc(var(--mast-height) + 8px) 52px; }

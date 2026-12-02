@@ -27,8 +27,9 @@ iPhone, iPad and Mac. Plain HTML and CSS, served by GitHub Pages from `main`.
 - `scripts/indexnow.sh` — tells Bing and the other IndexNow engines about
   changed pages after a deploy: no arguments sends every sitemap URL, or
   pass paths like `/xbox/`. The key file at the root must stay
-- `img/demo/` contains the tour’s original film stills, covers and title cards.
-  [Artwork sources](img/demo/SOURCES.md) identifies their origins, fonts, app recordings
-  and room photography. The opening and sharing image use Portage app captures.
+- `img/demo/` contains the tour’s eight original film stills and all 22 library covers.
+  [Artwork sources](img/demo/SOURCES.md) identifies the artwork, fonts and recordings.
+  The opening iPad and iPhone and the closing iPhone are rendered by `src/phone-model.js`.
+  The glass shows native Portage captures.
 
 App: https://apps.apple.com/app/id6816252844

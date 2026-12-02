@@ -712,7 +712,7 @@ function measure(source, container) {
 
 const phoneDock = phone.closest(".phone-dock");
 const phoneCaption = phoneDock.querySelector("[data-tour-feature]");
-const demoCard = mountDemoCard(phoneDock);
+const phoneModel = mountPhoneModel(phoneDock);
 const phoneCuts = [
   { feature: "start", label: "Ask from Home", duration: 1900, page: "ask" },
   {
@@ -785,7 +785,7 @@ function showPhone(time) {
     page.classList.toggle("is-shown", page === activePhonePage);
     page.setAttribute("aria-hidden", String(page !== activePhonePage));
   }
-  demoCard.landscape(activePhonePage.classList.contains("landscape-page"));
+  phoneModel.landscape(activePhonePage.classList.contains("landscape-page"));
   phoneFilm =
     activePhonePage instanceof HTMLVideoElement ? activePhonePage : null;
 }
@@ -2551,11 +2551,11 @@ function markChapter(index) {
       resetLibrary();
       askExample = -1;
     }
-    if (panel.dataset.panel === "get") demoCard.reset();
+    if (panel.dataset.panel === "get") phoneModel.reset();
     elapsed.set(panel.dataset.panel, 0);
     showChapterTime(panel.dataset.panel, 0);
   } else if (!motion && panel.dataset.panel === "get") {
-    demoCard.reset();
+    phoneModel.reset();
     showPhone(0);
   }
   stage.dataset.active = panel.dataset.panel;
@@ -2800,7 +2800,8 @@ stage.addEventListener(
     const stop = index >= 0 ? chapterAnchor(index).getBoundingClientRect() : null;
     const atRest = stop && document.documentElement.classList.contains("motion") &&
       !stage.hasAttribute("data-crossing") && Math.abs(stop.top) < 3 && stop.height <= innerHeight + 3;
-    contact = { x: touch.clientX, y: touch.clientY, page: atRest ? index : null };
+    contact = { x: touch.clientX, y: touch.clientY, page: atRest ? index : null,
+      device: !!event.target.closest(".opening-product[data-metal]") };
   },
   { passive: true },
 );
@@ -2813,7 +2814,7 @@ stage.addEventListener(
     const touch = event.changedTouches[0];
     const dx = touch.clientX - start.x, dy = touch.clientY - start.y;
     if (Math.abs(dx) > 72 && Math.abs(dx) > 2.4 * Math.abs(dy)) {
-      stepChapter(dx < 0 ? 1 : -1);
+      if (!start.device) stepChapter(dx < 0 ? 1 : -1);
       return;
     }
     // Let the browser pan during the gesture. A deliberate short swipe from a
@@ -2839,7 +2840,7 @@ for (const type of ["pointermove", "pointerdown"]) {
     type,
     (event) => {
       if (!event.isPrimary || !preference.matches || !ribbon) return;
-      if (event.target.closest(".phone-dock,button,a,summary,nav")) {
+      if (event.target.closest(".opening-product[data-metal],.phone-dock,button,a,summary,nav")) {
         ribbonPointer = undefined;
         return;
       }
@@ -2923,3 +2924,4 @@ window.addEventListener("pagehide", () => {
 });
 document.fonts?.ready.then(invalidateGeometry);
 changeMode();
+mountOpeningDevices(panels[0]);
