@@ -34,9 +34,12 @@ iPhone, iPad and Mac. Plain HTML and CSS, served by GitHub Pages from `main`.
 
 App: https://apps.apple.com/app/id6816252844
 
-The apex and www use GitHub Pages. The `portage-hosts` Cloudflare Pages
-project redirects the former marketing hostname with its path and query.
-It also serves `tv.portageplayer.com` and `chromecast.portageplayer.com`
-from their existing GitHub Pages receiver deployments. Older app versions
-and saved links can still use those original hosts. To deploy a change to
-the host routing, run `wrangler pages deploy _domains --project-name=portage-hosts --branch=main`.
+The marketing site, `tv.portageplayer.com`, and `chromecast.portageplayer.com`
+each use their own GitHub Pages deployment. The `www` address redirects to the apex.
+
+The `portage-hosts` Cloudflare Pages project handles the three legacy hostnames.
+It redirects the former marketing address with its path and query. Both former
+receiver addresses serve the matching GitHub Pages receiver at their original
+origin, so signed-in devices, saved pairing codes, and old invites keep working.
+Deploy routing changes with
+`wrangler pages deploy _domains --project-name=portage-hosts --branch=main`.

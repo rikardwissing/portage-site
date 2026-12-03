@@ -1,6 +1,6 @@
 const receivers = new Map([
-  ["tv.portageplayer.com", "tv.rikard.dev"],
-  ["chromecast.portageplayer.com", "chromecast.rikard.dev"],
+  ["tv.rikard.dev", "tv.portageplayer.com"],
+  ["chromecast.rikard.dev", "chromecast.portageplayer.com"],
 ]);
 
 export default {
