@@ -1,4 +1,4 @@
-# portage.rikard.dev
+# portageplayer.com
 
 Marketing site for Portage, the media-server player and downloader for
 iPhone, iPad and Mac. Plain HTML and CSS, served by GitHub Pages from `main`.
@@ -33,3 +33,10 @@ iPhone, iPad and Mac. Plain HTML and CSS, served by GitHub Pages from `main`.
   The glass shows native Portage captures.
 
 App: https://apps.apple.com/app/id6816252844
+
+The apex and www use GitHub Pages. The `portage-hosts` Cloudflare Pages
+project redirects the former marketing hostname with its path and query.
+It also serves `tv.portageplayer.com` and `chromecast.portageplayer.com`
+from their existing GitHub Pages receiver deployments. Older app versions
+and saved links can still use those original hosts. To deploy a change to
+the host routing, run `wrangler pages deploy _domains --project-name=portage-hosts --branch=main`.

@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 key=e507ad1b6cd46fe99f28def97a8b7772
-host=portage.rikard.dev
+host=portageplayer.com
 cd "$(dirname "$0")/.."
 if [ $# -gt 0 ]; then
   urls=$(for u in "$@"; do case "$u" in (/*) echo "https://$host$u" ;; (*) echo "$u" ;; esac; done)

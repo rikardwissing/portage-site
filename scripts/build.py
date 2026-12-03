@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
-SITE = "https://portage.rikard.dev"
+SITE = "https://portageplayer.com"
 APP_ID = "6816252844"
 ISSUE_BOARD = "https://github.com/rikardwissing/portage-feedback/issues"
 PROVIDER_TOKEN = "119545920"

@@ -11,7 +11,7 @@ export default defineConfig({
     env: {
       INBOX: bindings.durableObject({ worker: name, exportName: "FeedbackInbox" }),
       GITHUB_ISSUES_TOKEN: bindings.secret(),
-      SITE_ORIGIN: bindings.text("https://portage.rikard.dev")
+      SITE_ORIGIN: bindings.text("https://portageplayer.com")
     }
   }
 });
