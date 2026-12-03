@@ -1,5 +1,11 @@
 [
  {
+  "version": "1.1",
+  "platforms": "iPhone and iPad",
+  "date": "2026-12-03",
+  "notes": "Watch Together, trailers, and casting that starts sooner.\n\n• Watch Together: watch in sync with friends wherever they are. Chat, react, and pick what's next together, and your TV can show the chat too.\n• Trailers: play a film's trailer from its page.\n• Casting starts sooner, and changing subtitles, quality or sound while transcoding no longer reloads the film.\n• Smoother playback on DLNA TVs.\n• When the connection can't keep up, Portage says so and offers a lighter version with one tap.\n• Films and episodes without artwork get a picture from the file itself.\n• Swipe the picture up for full screen, and down to leave it.\n• Notices like \"AirPlay ended\" now clear on their own."
+ },
+ {
   "version": "1.0.17",
   "platforms": "Mac",
   "date": "2026-11-28",
