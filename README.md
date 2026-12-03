@@ -34,12 +34,14 @@ iPhone, iPad and Mac. Plain HTML and CSS, served by GitHub Pages from `main`.
 
 App: https://apps.apple.com/app/id6816252844
 
-The marketing site, `tv.portageplayer.com`, and `chromecast.portageplayer.com`
-each use their own GitHub Pages deployment. The `www` address redirects to the apex.
+GitHub Pages hosts the marketing site, `tv.portageplayer.com`, and
+`chromecast.portageplayer.com`. Each deploys from its own repository.
+The `www` marketing address redirects to the apex.
 
-The `portage-hosts` Cloudflare Pages project handles the three legacy hostnames.
-It redirects the former marketing address with its path and query. Both former
-receiver addresses serve the matching GitHub Pages receiver at their original
-origin, so signed-in devices, saved pairing codes, and old invites keep working.
-Deploy routing changes with
+The `portage-hosts` Cloudflare Pages project contains only the redirect handler
+in `_domains/_worker.js`. It permanently redirects the three former
+`rikard.dev` hostnames, retaining paths and queries. The one exception is
+the old browser receiver’s Apple association file. Apple requires a direct
+response for existing app installations, so the handler reads that file
+from the new GitHub Pages address. To update the redirects, run
 `wrangler pages deploy _domains --project-name=portage-hosts --branch=main`.
