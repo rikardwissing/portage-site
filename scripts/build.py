@@ -49,15 +49,6 @@ def fill(template, values):
     return re.sub(r"\{\{(\w+)\}\}", lambda m: values[m.group(1)], template)
 
 
-def reading_url(match, root):
-    attribute, value = match.groups()
-    path, sep, fragment = value.partition("#")
-    relative = path.removeprefix("/")
-    if path.endswith("/"):
-        relative += "index.html"
-    return f'{attribute}="{root}{relative}{sep}{fragment}"'
-
-
 def app_link(path):
     campaign = "site-" + (path.strip("/").replace("/", "-") or "home")
     token = f"pt={PROVIDER_TOKEN}&" if PROVIDER_TOKEN else ""
@@ -155,10 +146,10 @@ def build():
         root = "../" * len(file.relative_to(pages).parts) if name != "index" else ""
         store = escape(app_link(path), quote=True)
         nav = fill(masthead, {
-            "brand_href": "#welcome" if name == "index" else root + "index.html",
+            "brand_href": "#welcome" if name == "index" else root,
             "root": root, "app_link": store,
             "issue_board": ISSUE_BOARD,
-            "feedback_href": root + "feedback/index.html" if feedback_action else ISSUE_BOARD,
+            "feedback_href": root + "feedback/" if feedback_action else ISSUE_BOARD,
             "feedback_current": ' aria-current="page"' if feedback_action and name == "feedback" else "",
             "specs_current": ' aria-current="page"' if name == "specifications" else "",
             "news_current": ' aria-current="page"' if name == "whats-new" else "",
@@ -190,7 +181,7 @@ def build():
             "content": content.rstrip("\n"),
         })
         if name != "index":
-            page = re.sub(r'\b(href|src)="(/(?!/)[^"]*)"', lambda match: reading_url(match, root), page)
+            page = re.sub(r'\b(href|src)="/(?!/)', rf'\1="{root}', page)
         out_file(path).parent.mkdir(parents=True, exist_ok=True)
         out_file(path).write_text(page)
         sitemap.append(f"  <url><loc>{SITE}{path}</loc><lastmod>{fields['lastmod']}</lastmod></url>\n")
