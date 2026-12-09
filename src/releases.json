@@ -1,10 +1,16 @@
 [
-  {
-    "version": "1.1.2",
-    "platforms": "Mac",
-    "date": "2026-12-08",
-    "notes": "Sharing in Watch Together, new episode alerts, and films from .strm links.\n\n• Watch Together: when a friend doesn't have the film, someone in the room can share theirs, in original quality. Everyone can see who is sharing.\n• Send photos and GIFs in the Watch Together chat.\n• New episode alerts: get a notification when a show you watch has a new episode on your server.\n• Films from .strm links on Jellyfin and Emby play, download and cast like any other file.\n• Play starts right away, and the quality you pick is remembered for every film.\n• Remote access switches back to your home network as soon as you're home, and shows when Tailscale goes through a relay."
-  },
+ {
+  "version": "1.1.2",
+  "platforms": "iPhone and iPad",
+  "date": "2026-12-08",
+  "notes": "Sharing in Watch Together, a What's Next widget, and support for iOS 17.\n\n• Portage now runs on iPhone and iPad with iOS 17 or later.\n• Watch Together: when a friend doesn't have the film, someone in the room can share theirs, in original quality. Everyone can see who is sharing.\n• Send photos and GIFs in the Watch Together chat.\n• What's Next widget: the next episodes of your shows and what you're in the middle of, on your Home Screen.\n• New episode alerts: get a notification when a show you watch has a new episode on your server.\n• Films from .strm links on Jellyfin and Emby play, download and cast like any other file.\n• Play starts right away, and the quality you pick is remembered for every film.\n• Remote access switches back to your home network as soon as you're home, and shows when Tailscale goes through a relay.\n• Downloads play again after Portage has been in the background.\n• Chromecast reconnects by itself after Portage has been in the background."
+ },
+ {
+  "version": "1.1.2",
+  "platforms": "Mac",
+  "date": "2026-12-08",
+  "notes": "Sharing in Watch Together, new episode alerts, and films from .strm links.\n\n• Watch Together: when a friend doesn't have the film, someone in the room can share theirs, in original quality. Everyone can see who is sharing.\n• Send photos and GIFs in the Watch Together chat.\n• New episode alerts: get a notification when a show you watch has a new episode on your server.\n• Films from .strm links on Jellyfin and Emby play, download and cast like any other file.\n• Play starts right away, and the quality you pick is remembered for every film.\n• Remote access switches back to your home network as soon as you're home, and shows when Tailscale goes through a relay."
+ },
  {
   "version": "1.1",
   "platforms": "Mac",
